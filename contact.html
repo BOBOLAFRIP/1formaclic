@@ -79,7 +79,7 @@
               <textarea id="message" name="message" required></textarea>
             </div>
             <button class="btn" type="submit">Envoyer</button>
-            <p class="form-note" id="form-note" role="status">Merci ! Ceci est un site de démonstration : aucun message n'a réellement été envoyé.</p>
+            <p class="form-note" id="form-note" role="status">Votre messagerie s'ouvre avec le message prêt : il ne reste qu'à cliquer sur Envoyer.</p>
           </form>
         </div>
       </div>
@@ -214,10 +214,16 @@
   </script>
 
   <script>
-    // Formulaire de démonstration : rien n'est envoyé, on affiche seulement une confirmation.
+    // Formulaire de contact : site statique (GitHub Pages), donc pas de serveur.
+    // On prépare un e-mail complet dans la messagerie du visiteur (lien mailto:).
     document.getElementById('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      this.reset();
+      var f = this;
+      var sujet = '[1Formaclic] ' + f.sujet.value + ' – ' + f.nom.value.trim();
+      var corps = f.message.value.trim() + '\n\n—\n' + f.nom.value.trim() + '\n' + f.email.value.trim();
+      window.location.href = 'mailto:borisbernardi@icloud.com'
+        + '?subject=' + encodeURIComponent(sujet)
+        + '&body=' + encodeURIComponent(corps);
       document.getElementById('form-note').classList.add('visible');
     });
   </script>
