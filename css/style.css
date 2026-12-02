@@ -577,7 +577,9 @@ a.card:hover { text-decoration: none; transform: translateY(-4px); border-color:
   color: var(--muted);
 }
 
-.info-list strong { font-size: 1.1rem; font-weight: 600; }
+.info-list strong { font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+.info-list a { color: inherit; }
+.info-list a:hover { color: var(--accent); text-decoration: none; }
 
 .form { display: grid; gap: 18px; }
 .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
