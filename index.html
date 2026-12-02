@@ -30,6 +30,7 @@
         <a class="btn btn-small" href="contact.html">Nous contacter</a>
       </nav>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -37,7 +38,13 @@
       <div class="container hero-inner">
         <div>
           <span class="eyebrow rise">Montage · Réparation · Conseil</span>
-          <h1 class="rise rise-2">L'informatique qui <span class="accent">fonctionne</span>, tout simplement.</h1>
+          <h1>
+            <span class="hw"><span class="hi" style="--w: 0">L'informatique</span></span>
+            <span class="hw"><span class="hi" style="--w: 1">qui</span></span>
+            <span class="hw"><span class="hi" style="--w: 2"><span class="accent">fonctionne</span>,</span></span>
+            <span class="hw"><span class="hi" style="--w: 3">tout</span></span>
+            <span class="hw"><span class="hi" style="--w: 4">simplement.</span></span>
+          </h1>
           <p class="lead rise rise-3">1Formaclic monte votre ordinateur sur mesure, répare vos machines en panne et vous conseille pour faire les bons choix.</p>
           <div class="actions rise rise-4">
             <a class="btn" href="contact.html">Demander un diagnostic</a>
@@ -46,7 +53,7 @@
           <div class="slashes rise rise-4" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual"><div class="tilt">
           <div class="diag rise rise-3" role="img" aria-label="Illustration : exemple de rapport de diagnostic d'un ordinateur">
             <div class="diag-bar"><i></i><i></i><i></i><span>diagnostic.log</span></div>
             <ul>
@@ -57,9 +64,13 @@
             </ul>
             <div class="diag-foot">Solution : remplacement par un SSD</div>
           </div>
-        </div>
+        </div></div>
       </div>
     </section>
+
+    <div class="band" aria-hidden="true">
+      <div class="band-track">Montage <b>/</b> Réparation <b>/</b> Conseil <b>/</b> Montage <b>/</b> Réparation <b>/</b> Conseil <b>/</b> Montage <b>/</b> Réparation <b>/</b> Conseil</div>
+    </div>
 
     <section class="section">
       <div class="container">
@@ -71,23 +82,71 @@
 
         <div class="grid-3">
           <a class="card reveal" href="services.html#montage">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg></div>
+            <div class="icon draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="4" y="4" width="16" height="16" rx="2"/><rect pathLength="1" x="9" y="9" width="6" height="6"/><path pathLength="1" d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg></div>
             <h3>Montage</h3>
             <p>Un ordinateur assemblé selon votre usage et votre budget : jeu, bureautique ou création.</p>
             <span class="more">En savoir plus →</span>
           </a>
           <a class="card reveal" href="services.html#reparation">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <div class="icon draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
             <h3>Réparation</h3>
             <p>Diagnostic de la panne, remplacement des pièces défectueuses et remise en état du système.</p>
             <span class="more">En savoir plus →</span>
           </a>
           <a class="card reveal" href="services.html#conseil">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+            <div class="icon draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path pathLength="1" d="M8 9h8M8 13h5"/></svg></div>
             <h3>Conseil</h3>
             <p>Un avis clair avant d'acheter, pour faire évoluer votre matériel ou protéger vos données.</p>
             <span class="more">En savoir plus →</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="build" aria-labelledby="build-title">
+      <div class="build-sticky">
+        <div class="container build-inner">
+          <div class="build-text">
+            <span class="eyebrow">Montage</span>
+            <h2 id="build-title">Un PC, pièce par pièce.</h2>
+            <ol class="build-steps">
+              <li class="build-step">
+                <h3>La carte mère</h3>
+                <p>Tout part d'elle : c'est elle qui relie les composants entre eux.</p>
+              </li>
+              <li class="build-step">
+                <h3>Le processeur</h3>
+                <p>Choisi selon votre usage : jeu, bureautique ou création.</p>
+              </li>
+              <li class="build-step">
+                <h3>La mémoire vive</h3>
+                <p>Assez de mémoire pour travailler confortablement, sans payer pour l'inutile.</p>
+              </li>
+              <li class="build-step">
+                <h3>Le stockage</h3>
+                <p>Un SSD pour un démarrage rapide et des fichiers toujours à portée de main.</p>
+              </li>
+              <li class="build-step">
+                <h3>La carte graphique</h3>
+                <p>Indispensable pour le jeu et la création, facultative pour le reste.</p>
+              </li>
+              <li class="build-step">
+                <h3>Tests et mise en route</h3>
+                <p>Système installé, températures contrôlées : la machine est prête.</p>
+              </li>
+            </ol>
+            <div class="build-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="build-stage" aria-hidden="true">
+            <div class="board">
+              <div class="part part-board" data-step="0"><i class="led"></i></div>
+              <div class="part part-cpu" data-step="1"></div>
+              <div class="part part-ram" data-step="2"><i></i><i></i></div>
+              <div class="part part-ssd" data-step="3"></div>
+              <div class="part part-gpu" data-step="4"><i></i><i></i></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -137,7 +196,7 @@
 
     <section class="section">
       <div class="container">
-        <div class="cta reveal">
+        <div class="cta cta-grow">
           <h2>Un projet de PC ou une machine en panne ?</h2>
           <p>Décrivez votre besoin en quelques lignes, c'est le point de départ de tout le reste.</p>
           <div class="actions">
@@ -269,6 +328,108 @@
             card.style.setProperty('--my', (e.clientY - r.top) + 'px');
           });
         });
+      } catch (err) {
+        // En cas de souci, on désactive les animations pour que tout reste lisible.
+        root.classList.remove('js');
+      }
+    })();
+  </script>
+
+  <script>
+    // Animations propres à la page d'accueil (en plus du script commun ci-dessus).
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('js')) return;
+
+      try {
+        var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+        var bar = document.querySelector('.scroll-progress');
+        var band = document.querySelector('.band-track');
+        var grow = document.querySelector('.cta-grow');
+        var build = document.querySelector('.build');
+        var parts = build ? [].slice.call(build.querySelectorAll('.part[data-step]')) : [];
+        var bsteps = build ? [].slice.call(build.querySelectorAll('.build-step')) : [];
+        var dots = build ? [].slice.call(build.querySelectorAll('.build-dots i')) : [];
+        var activeStep = -1;
+
+        var update = function () {
+          ticking = false;
+          var vh = window.innerHeight;
+          var y = window.scrollY || window.pageYOffset;
+          var max = document.documentElement.scrollHeight - vh;
+
+          // Barre de progression de lecture
+          if (bar) bar.style.setProperty('--sp', max > 0 ? clamp(y / max).toFixed(4) : '0');
+
+          // Bandeau de mots : glisse vers la gauche pendant sa traversée de l'écran
+          if (band) {
+            var b = band.parentNode.getBoundingClientRect();
+            band.style.setProperty('--bx', (clamp((vh - b.top) / (vh + b.height)) * 30).toFixed(2));
+          }
+
+          // Bandeau d'appel : grandit en entrant dans l'écran
+          if (grow) {
+            var g = grow.getBoundingClientRect();
+            grow.style.setProperty('--g', clamp((vh - g.top) / (vh * 0.55)).toFixed(3));
+          }
+
+          // Scène du PC : chaque pièce descend se poser à son étape
+          if (build && bsteps.length) {
+            var r = build.getBoundingClientRect();
+            var enter = clamp((vh - r.top) / vh);
+            var f = clamp(-r.top / (r.height - vh)) * bsteps.length;
+            var liftMax = window.innerWidth < 901 ? 150 : 240;
+
+            parts.forEach(function (part) {
+              var i = +part.getAttribute('data-step');
+              var t = i === 0 ? enter : clamp((f - i + 0.25) / 0.7);
+              var eased = 1 - Math.pow(1 - t, 3);
+              part.style.setProperty('--lift', ((1 - eased) * liftMax).toFixed(1));
+              part.style.setProperty('--o', clamp(t * (i === 0 ? 2 : 5)).toFixed(2));
+            });
+
+            build.classList.toggle('ready', f >= bsteps.length - 0.9);
+
+            var active = Math.min(bsteps.length - 1, Math.floor(f));
+            if (active !== activeStep) {
+              activeStep = active;
+              bsteps.forEach(function (step, i) { step.classList.toggle('active', i === active); });
+              dots.forEach(function (dot, i) { dot.classList.toggle('on', i <= active); });
+            }
+          }
+        };
+
+        var ticking = false;
+        var onScroll = function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+
+        // Effets au pointeur, seulement sur les appareils qui ont un vrai survol
+        if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+          var hero = document.querySelector('.hero');
+          var tilt = document.querySelector('.tilt');
+          if (hero) {
+            hero.addEventListener('pointermove', function (e) {
+              var h = hero.getBoundingClientRect();
+              var px = (e.clientX - h.left) / h.width;
+              var py = (e.clientY - h.top) / h.height;
+              hero.style.setProperty('--hx', (px * 100).toFixed(1) + '%');
+              hero.style.setProperty('--hy', (py * 100).toFixed(1) + '%');
+              if (tilt) {
+                tilt.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2) + 'deg');
+                tilt.style.setProperty('--rx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+              }
+            });
+            hero.addEventListener('pointerleave', function () {
+              hero.style.removeProperty('--hx');
+              hero.style.removeProperty('--hy');
+              if (tilt) { tilt.style.removeProperty('--rx'); tilt.style.removeProperty('--ry'); }
+            });
+          }
+        }
       } catch (err) {
         // En cas de souci, on désactive les animations pour que tout reste lisible.
         root.classList.remove('js');
