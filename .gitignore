@@ -1,0 +1,5 @@
+# Archive générée pour l'envoi par mail
+*.zip
+
+# Réglages locaux de Claude
+.claude/

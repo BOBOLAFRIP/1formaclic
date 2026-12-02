@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos · 1Formaclic</title>
+  <meta name="description" content="1Formaclic : trois activités complémentaires et une façon de travailler transparente.">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Active les animations, sauf si le visiteur a demandé à les réduire.
+    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="40" height="40">
+        <span>1Formaclic</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="a-propos.html" aria-current="page">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-small" href="contact.html">Nous contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow rise">À propos</span>
+        <h1 class="rise rise-2">L'informatique expliquée, pas imposée.</h1>
+        <p class="lead rise rise-3">Derrière 1Formaclic, une conviction : une machine bien choisie et bien entretenue rend service longtemps.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="logo-frame reveal">
+          <img src="assets/logo-full.png" alt="Logo 1Formaclic : Montage, Réparation, Conseil informatique" width="232" height="154">
+        </div>
+        <div class="reveal" style="--d: 0.12s">
+          <span class="eyebrow">L'entreprise</span>
+          <h2>Trois activités, une même exigence.</h2>
+          <p>1Formaclic réunit trois activités complémentaires : le montage d'ordinateurs sur mesure, la réparation et le conseil informatique.</p>
+          <p class="muted">L'idée est simple : que chaque client reparte avec une machine qui fonctionne, et qu'il comprenne ce qui a été fait et pourquoi. Pas de jargon, pas de solution toute faite : on part de votre usage, et on construit la réponse autour.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="prose reveal">
+          <span class="eyebrow">La démarche</span>
+          <h2>Comprendre avant d'intervenir.</h2>
+          <p>Derrière 1Formaclic, il y a le goût du matériel bien monté et du travail expliqué. Monter un PC, c'est choisir chaque pièce pour une raison. Réparer, c'est comprendre la cause avant de changer quoi que ce soit. Conseiller, c'est aussi savoir dire quand il vaut mieux ne rien acheter.</p>
+          <p>Cette façon de faire guide chaque intervention, de la première question jusqu'à la remise de la machine : on écoute, on vérifie, on explique, puis on agit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Façon de travailler</span>
+          <h2>Ce à quoi vous pouvez vous attendre.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal">
+            <h3>Transparence</h3>
+            <p>Le diagnostic et la solution envisagée vous sont expliqués avant d'intervenir.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Sur mesure</h3>
+            <p>Chaque montage et chaque conseil partent de votre usage réel, pas d'une configuration type.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Pédagogie</h3>
+            <p>Des explications simples, sans jargon, pour que vous restiez autonome ensuite.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <h2>Envie d'en discuter ?</h2>
+          <p>Un projet, une panne ou une simple question : écrivez-nous.</p>
+          <div class="actions">
+            <a class="btn" href="contact.html">Nous contacter</a>
+            <a class="btn btn-ghost" href="services.html">Voir les services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>1Formaclic</strong><br>
+        Montage · Réparation · Conseil informatique
+      </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div>© 2026 1Formaclic</div>
+    </div>
+  </footer>
+
+  <script>
+    // Animations du site. Le script est volontairement intégré à la page
+    // (pas de fichier .js séparé) pour que le site passe en pièce jointe.
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('js')) return;
+
+      try {
+        // 1. Apparition des blocs au défilement
+        var items = [].slice.call(document.querySelectorAll('.reveal'));
+        var show = function (el) {
+          el.classList.add('in');
+          // Une fois l'animation finie, on rend la main aux styles normaux (survol, etc.)
+          setTimeout(function () { el.classList.remove('reveal', 'in'); }, 1700);
+        };
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
+            });
+          }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+          items.forEach(function (el) { io.observe(el); });
+        } else {
+          items.forEach(show);
+        }
+
+        // 2. Phrase qui s'éclaire : on découpe chaque ligne en mots
+        var statements = [].slice.call(document.querySelectorAll('.statement'));
+        statements.forEach(function (st) {
+          [].forEach.call(st.querySelectorAll('.line'), function (line) {
+            var words = line.textContent.trim().split(/\s+/);
+            line.textContent = '';
+            words.forEach(function (word, i) {
+              var span = document.createElement('span');
+              span.className = 'w';
+              span.textContent = word;
+              line.appendChild(span);
+              if (i < words.length - 1) line.appendChild(document.createTextNode(' '));
+            });
+          });
+        });
+
+        // 3. Effets liés à la position de défilement
+        var header = document.querySelector('.site-header');
+        var hero = document.querySelector('.hero');
+        var steps = [].slice.call(document.querySelectorAll('.process-step'));
+        var num = document.querySelector('.process-num');
+        var bar = document.querySelector('.process-bar i');
+        var current = -1;
+        var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+
+        var update = function () {
+          ticking = false;
+          var vh = window.innerHeight;
+          var y = window.scrollY || window.pageYOffset;
+
+          if (header) header.classList.toggle('scrolled', y > 8);
+          if (hero) hero.style.setProperty('--p', clamp(y / (hero.offsetHeight * 0.9)).toFixed(3));
+
+          statements.forEach(function (st) {
+            var r = st.getBoundingClientRect();
+            var p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3));
+            var words = st.querySelectorAll('.w');
+            var lit = Math.round(p * words.length);
+            for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < lit);
+          });
+
+          if (steps.length) {
+            var best = 0, bestDist = Infinity;
+            steps.forEach(function (step, i) {
+              var r = step.getBoundingClientRect();
+              var dist = Math.abs(r.top + r.height / 2 - vh / 2);
+              if (dist < bestDist) { bestDist = dist; best = i; }
+            });
+            if (best !== current) {
+              current = best;
+              steps.forEach(function (step, i) { step.classList.toggle('active', i === best); });
+              if (num) {
+                num.textContent = '0' + (best + 1);
+                num.classList.remove('tick');
+                void num.offsetWidth;
+                num.classList.add('tick');
+              }
+              if (bar) bar.style.transform = 'scaleX(' + (best + 1) / steps.length + ')';
+            }
+          }
+        };
+
+        var ticking = false;
+        var onScroll = function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+
+        // 4. Halo qui suit le pointeur sur les cartes
+        [].forEach.call(document.querySelectorAll('.card'), function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      } catch (err) {
+        // En cas de souci, on désactive les animations pour que tout reste lisible.
+        root.classList.remove('js');
+      }
+    })();
+  </script>
+</body>
+</html>

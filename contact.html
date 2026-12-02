@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · 1Formaclic</title>
+  <meta name="description" content="Contactez 1Formaclic pour un montage, une réparation ou un conseil informatique.">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Active les animations, sauf si le visiteur a demandé à les réduire.
+    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="40" height="40">
+        <span>1Formaclic</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="btn btn-small" href="contact.html">Nous contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow rise">Contact</span>
+        <h1 class="rise rise-2">Parlons de votre machine.</h1>
+        <p class="lead rise rise-3">Une panne, un projet de PC ou une question : décrivez votre besoin, même en quelques mots.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <h2>Coordonnées</h2>
+          <ul class="info-list">
+            <li><span>Téléphone</span><strong>01 23 45 67 89</strong></li>
+            <li><span>E-mail</span><strong>contact@1formaclic.fr</strong></li>
+            <li><span>Adresse</span><strong>12 rue de l'Exemple, 75000 Paris</strong></li>
+            <li><span>Horaires</span><strong>Du lundi au vendredi, 9 h – 18 h</strong></li>
+          </ul>
+        </div>
+
+        <div class="panel reveal" style="--d: 0.12s">
+          <form class="form" id="contact-form" method="post" action="#">
+            <div class="row">
+              <div class="field">
+                <label for="nom">Nom</label>
+                <input id="nom" name="nom" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sujet">Type de demande</label>
+              <select id="sujet" name="sujet">
+                <option>Montage</option>
+                <option>Réparation</option>
+                <option>Conseil</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button class="btn" type="submit">Envoyer</button>
+            <p class="form-note" id="form-note" role="status">Merci ! Ceci est un site de démonstration : aucun message n'a réellement été envoyé.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>1Formaclic</strong><br>
+        Montage · Réparation · Conseil informatique
+      </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div>© 2026 1Formaclic</div>
+    </div>
+  </footer>
+
+  <script>
+    // Animations du site. Le script est volontairement intégré à la page
+    // (pas de fichier .js séparé) pour que le site passe en pièce jointe.
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('js')) return;
+
+      try {
+        // 1. Apparition des blocs au défilement
+        var items = [].slice.call(document.querySelectorAll('.reveal'));
+        var show = function (el) {
+          el.classList.add('in');
+          // Une fois l'animation finie, on rend la main aux styles normaux (survol, etc.)
+          setTimeout(function () { el.classList.remove('reveal', 'in'); }, 1700);
+        };
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
+            });
+          }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+          items.forEach(function (el) { io.observe(el); });
+        } else {
+          items.forEach(show);
+        }
+
+        // 2. Phrase qui s'éclaire : on découpe chaque ligne en mots
+        var statements = [].slice.call(document.querySelectorAll('.statement'));
+        statements.forEach(function (st) {
+          [].forEach.call(st.querySelectorAll('.line'), function (line) {
+            var words = line.textContent.trim().split(/\s+/);
+            line.textContent = '';
+            words.forEach(function (word, i) {
+              var span = document.createElement('span');
+              span.className = 'w';
+              span.textContent = word;
+              line.appendChild(span);
+              if (i < words.length - 1) line.appendChild(document.createTextNode(' '));
+            });
+          });
+        });
+
+        // 3. Effets liés à la position de défilement
+        var header = document.querySelector('.site-header');
+        var hero = document.querySelector('.hero');
+        var steps = [].slice.call(document.querySelectorAll('.process-step'));
+        var num = document.querySelector('.process-num');
+        var bar = document.querySelector('.process-bar i');
+        var current = -1;
+        var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+
+        var update = function () {
+          ticking = false;
+          var vh = window.innerHeight;
+          var y = window.scrollY || window.pageYOffset;
+
+          if (header) header.classList.toggle('scrolled', y > 8);
+          if (hero) hero.style.setProperty('--p', clamp(y / (hero.offsetHeight * 0.9)).toFixed(3));
+
+          statements.forEach(function (st) {
+            var r = st.getBoundingClientRect();
+            var p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3));
+            var words = st.querySelectorAll('.w');
+            var lit = Math.round(p * words.length);
+            for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < lit);
+          });
+
+          if (steps.length) {
+            var best = 0, bestDist = Infinity;
+            steps.forEach(function (step, i) {
+              var r = step.getBoundingClientRect();
+              var dist = Math.abs(r.top + r.height / 2 - vh / 2);
+              if (dist < bestDist) { bestDist = dist; best = i; }
+            });
+            if (best !== current) {
+              current = best;
+              steps.forEach(function (step, i) { step.classList.toggle('active', i === best); });
+              if (num) {
+                num.textContent = '0' + (best + 1);
+                num.classList.remove('tick');
+                void num.offsetWidth;
+                num.classList.add('tick');
+              }
+              if (bar) bar.style.transform = 'scaleX(' + (best + 1) / steps.length + ')';
+            }
+          }
+        };
+
+        var ticking = false;
+        var onScroll = function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+
+        // 4. Halo qui suit le pointeur sur les cartes
+        [].forEach.call(document.querySelectorAll('.card'), function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      } catch (err) {
+        // En cas de souci, on désactive les animations pour que tout reste lisible.
+        root.classList.remove('js');
+      }
+    })();
+  </script>
+
+  <script>
+    // Formulaire de démonstration : rien n'est envoyé, on affiche seulement une confirmation.
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      this.reset();
+      document.getElementById('form-note').classList.add('visible');
+    });
+  </script>
+</body>
+</html>
