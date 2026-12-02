@@ -182,7 +182,13 @@
         cpu('i7-14700k', 'Intel', 'Core i7-14700K',        360, '20 / 28', '3,4 à 5,6 GHz', '33 Mo',  'LGA1700', '125 à 253 W',253, true,  false),
         cpu('u5-245k',   'Intel', 'Core Ultra 5 245K',     280, '14 / 14', '4,2 à 5,2 GHz', '24 Mo',  'LGA1851', '125 à 159 W',159, true,  false),
         cpu('u7-265k',   'Intel', 'Core Ultra 7 265K',     300, '20 / 20', '3,9 à 5,5 GHz', '30 Mo',  'LGA1851', '125 à 250 W',250, true,  false),
-        cpu('u9-285k',   'Intel', 'Core Ultra 9 285K',     580, '24 / 24', '3,7 à 5,7 GHz', '36 Mo',  'LGA1851', '125 à 250 W',250, true,  false)
+        cpu('u9-285k',   'Intel', 'Core Ultra 9 285K',     580, '24 / 24', '3,7 à 5,7 GHz', '36 Mo',  'LGA1851', '125 à 250 W',250, true,  false),
+        cpu('r5-7500f',  'AMD',   'Ryzen 5 7500F',         140, '6 / 12',  '3,7 à 5,0 GHz', '32 Mo',  'AM5',     '65 W',       88,  false, true),
+        cpu('r7-7700',   'AMD',   'Ryzen 7 7700',          230, '8 / 16',  '3,8 à 5,3 GHz', '32 Mo',  'AM5',     '65 W',       88,  true,  true),
+        cpu('r9-7950x3d','AMD',   'Ryzen 9 7950X3D',       520, '16 / 32', '4,2 à 5,7 GHz', '128 Mo', 'AM5',     '120 W',      162, true,  false),
+        cpu('i5-12400f', 'Intel', 'Core i5-12400F',        100, '6 / 12',  '2,5 à 4,4 GHz', '18 Mo',  'LGA1700', '65 à 117 W', 117, false, true),
+        cpu('i5-14600k', 'Intel', 'Core i5-14600K',        230, '14 / 20', '3,5 à 5,3 GHz', '24 Mo',  'LGA1700', '125 à 181 W',181, true,  false),
+        cpu('i9-14900k', 'Intel', 'Core i9-14900K',        470, '24 / 32', '3,2 à 6,0 GHz', '36 Mo',  'LGA1700', '125 à 253 W',253, true,  false)
       ];
 
       // Refroidissement : ventirad (hauteur en mm) ou watercooling AIO (taille du radiateur)
@@ -191,8 +197,9 @@
           specs: [['Type', 'Ventirad'], ['Hauteur', height + ' mm'], ['Ventilation', fans], ['Sockets', 'AM5, LGA1700, LGA1851']] };
       }
       function aio(id, brand, name, price, radiator, extra) {
+        var fanSize = radiator % 140 === 0 ? 140 : 120;
         return { cat: 'cooler', id: id, brand: brand, name: name, price: price, kind: 'aio', radiator: radiator,
-          specs: [['Type', 'Watercooling AIO'], ['Radiateur', radiator + ' mm'], ['Ventilation', (radiator / 120) + ' × 120 mm'], ['Particularité', extra]] };
+          specs: [['Type', 'Watercooling AIO'], ['Radiateur', radiator + ' mm'], ['Ventilation', (radiator / fanSize) + ' × ' + fanSize + ' mm'], ['Particularité', extra]] };
       }
       CATALOGUE.push(
         air('ak400',   'DeepCool',    'AK400',                       35,  155, '1 × 120 mm'),
@@ -201,7 +208,11 @@
         air('nhd15g2', 'Noctua',      'NH-D15 G2',                   150, 168, '2 × 140 mm, double tour'),
         aio('lf3-240', 'Arctic',      'Liquid Freezer III Pro 240',  85,  240, 'Ventilateur de pompe intégré'),
         aio('lf3-360', 'Arctic',      'Liquid Freezer III Pro 360',  110, 360, 'Ventilateur de pompe intégré'),
-        aio('kraken360','NZXT',       'Kraken 360',                  230, 360, 'Écran LCD sur la pompe')
+        aio('kraken360','NZXT',       'Kraken 360',                  230, 360, 'Écran LCD sur la pompe'),
+        air('purerock2','be quiet!',  'Pure Rock 2',                 40,  155, '1 × 120 mm, très silencieux'),
+        air('nhu12a',  'Noctua',      'NH-U12A',                     120, 158, '2 × 120 mm'),
+        aio('lf3-280', 'Arctic',      'Liquid Freezer III Pro 280',  100, 280, 'Ventilateur de pompe intégré'),
+        aio('nautilus360','Corsair',  'NAUTILUS 360 RS',             110, 360, 'Ventilateurs RGB')
       );
 
       // Cartes mères
@@ -218,7 +229,14 @@
         mb('b760m-gx',     'Gigabyte','B760M GAMING X AX',            150, 'LGA1700', 'B760',  'Micro-ATX', 'Wi-Fi 6E'),
         mb('z790-tomahawk','MSI',     'MAG Z790 TOMAHAWK WIFI',       260, 'LGA1700', 'Z790',  'ATX',       'Wi-Fi 6E'),
         mb('b860-p',       'MSI',     'PRO B860-P WIFI',              170, 'LGA1851', 'B860',  'ATX',       'Wi-Fi 6E'),
-        mb('z890-tuf',     'ASUS',    'TUF GAMING Z890-PLUS WIFI',    300, 'LGA1851', 'Z890',  'ATX',       'Wi-Fi 7')
+        mb('z890-tuf',     'ASUS',    'TUF GAMING Z890-PLUS WIFI',    300, 'LGA1851', 'Z890',  'ATX',       'Wi-Fi 7'),
+        mb('b650m-a',      'MSI',     'PRO B650M-A WIFI',             140, 'AM5',     'B650',  'Micro-ATX', 'Wi-Fi 6E'),
+        mb('b650-eagle',   'Gigabyte','B650 EAGLE AX',                150, 'AM5',     'B650',  'ATX',       'Wi-Fi 6E'),
+        mb('b850-i',       'ASUS',    'ROG STRIX B850-I GAMING WIFI', 300, 'AM5',     'B850',  'Mini-ITX',  'Wi-Fi 7'),
+        mb('x870-elite',   'Gigabyte','X870 AORUS ELITE WIFI7',       290, 'AM5',     'X870',  'ATX',       'Wi-Fi 7'),
+        mb('b760m-a',      'ASUS',    'PRIME B760M-A WIFI',           140, 'LGA1700', 'B760',  'Micro-ATX', 'Wi-Fi 6'),
+        mb('b860-strix',   'ASUS',    'ROG STRIX B860-F GAMING WIFI', 260, 'LGA1851', 'B860',  'ATX',       'Wi-Fi 7'),
+        mb('z890-elite',   'Gigabyte','Z890 AORUS ELITE WIFI7',       330, 'LGA1851', 'Z890',  'ATX',       'Wi-Fi 7')
       );
 
       // Mémoire vive
@@ -232,7 +250,12 @@
         ram('veng-32-6000',   'Corsair', 'Vengeance 32 Go DDR5-6000',             125, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', false),
         ram('flare-32-6000',  'G.Skill', 'Flare X5 32 Go DDR5-6000',              125, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', false),
         ram('trident-32-6000','G.Skill', 'Trident Z5 Neo RGB 32 Go DDR5-6000',    145, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', true),
-        ram('veng-64-6000',   'Corsair', 'Vengeance RGB 64 Go DDR5-6000',         250, '64 Go', '2 × 32 Go', '6000 MT/s', 'CL30', true)
+        ram('veng-64-6000',   'Corsair', 'Vengeance RGB 64 Go DDR5-6000',         250, '64 Go', '2 × 32 Go', '6000 MT/s', 'CL30', true),
+        ram('crucial-32-5600','Crucial', 'Pro 32 Go DDR5-5600',                   100, '32 Go', '2 × 16 Go', '5600 MT/s', 'CL46', false),
+        ram('ripjaws-32-6000','G.Skill', 'Ripjaws S5 32 Go DDR5-6000',            120, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', false),
+        ram('furyrgb-32-6000','Kingston','FURY Beast RGB 32 Go DDR5-6000',        130, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', true),
+        ram('fury-64-5600',   'Kingston','FURY Beast 64 Go DDR5-5600',            200, '64 Go', '2 × 32 Go', '5600 MT/s', 'CL36', false),
+        ram('trident-64-6400','G.Skill', 'Trident Z5 RGB 64 Go DDR5-6400',        280, '64 Go', '2 × 32 Go', '6400 MT/s', 'CL32', true)
       );
 
       // Cartes graphiques : longueur maximale courante selon les modèles, consommation (W)
@@ -250,7 +273,12 @@
         gpu('rx9060xt',   'AMD',   'Radeon RX 9060 XT 16 Go',380,  '16 Go GDDR6', 160, 280),
         gpu('rx9070',     'AMD',   'Radeon RX 9070',         600,  '16 Go GDDR6', 220, 320),
         gpu('rx9070xt',   'AMD',   'Radeon RX 9070 XT',      700,  '16 Go GDDR6', 304, 330),
-        gpu('arcb580',    'Intel', 'Arc B580',               290,  '12 Go GDDR6', 190, 272)
+        gpu('arcb580',    'Intel', 'Arc B580',               290,  '12 Go GDDR6', 190, 272),
+        gpu('rtx5050',    'NVIDIA','GeForce RTX 5050',       270,  '8 Go GDDR6',  130, 230),
+        gpu('rtx4060',    'NVIDIA','GeForce RTX 4060',       290,  '8 Go GDDR6',  115, 240),
+        gpu('rx7600',     'AMD',   'Radeon RX 7600',         250,  '8 Go GDDR6',  165, 260),
+        gpu('rx9060xt8',  'AMD',   'Radeon RX 9060 XT 8 Go', 320,  '8 Go GDDR6',  150, 280),
+        gpu('arcb570',    'Intel', 'Arc B570',               230,  '10 Go GDDR6', 150, 260)
       );
 
       // Stockage
@@ -265,7 +293,14 @@
         ssd('sn850x-2',   'WD',       'WD_BLACK SN850X 2 To',160,'2 To','PCIe 4.0', "jusqu'à 7 300 Mo/s"),
         ssd('990pro-2',   'Samsung',  '990 PRO 2 To',      190, '2 To', 'PCIe 4.0', "jusqu'à 7 450 Mo/s"),
         ssd('990pro-4',   'Samsung',  '990 PRO 4 To',      350, '4 To', 'PCIe 4.0', "jusqu'à 7 450 Mo/s"),
-        ssd('t705-2',     'Crucial',  'T705 2 To',         300, '2 To', 'PCIe 5.0', "jusqu'à 14 500 Mo/s")
+        ssd('t705-2',     'Crucial',  'T705 2 To',         300, '2 To', 'PCIe 5.0', "jusqu'à 14 500 Mo/s"),
+        ssd('nv3-2',      'Kingston', 'NV3 2 To',          120, '2 To', 'PCIe 4.0', "jusqu'à 6 000 Mo/s"),
+        ssd('990evop-1',  'Samsung',  '990 EVO Plus 1 To', 85,  '1 To', 'PCIe 4.0', "jusqu'à 7 150 Mo/s"),
+        ssd('t500-2',     'Crucial',  'T500 2 To',         140, '2 To', 'PCIe 4.0', "jusqu'à 7 400 Mo/s"),
+        ssd('sn7100-2',   'WD',       'WD_BLACK SN7100 2 To',140,'2 To','PCIe 4.0', "jusqu'à 7 250 Mo/s"),
+        ssd('renegade-2', 'Kingston', 'FURY Renegade 2 To',170, '2 To', 'PCIe 4.0', "jusqu'à 7 300 Mo/s"),
+        ssd('p3plus-4',   'Crucial',  'P3 Plus 4 To',      240, '4 To', 'PCIe 4.0', "jusqu'à 5 000 Mo/s"),
+        ssd('9100pro-2',  'Samsung',  '9100 PRO 2 To',     260, '2 To', 'PCIe 5.0', "jusqu'à 14 700 Mo/s")
       );
 
       // Alimentations
@@ -279,15 +314,28 @@
         psu('a850gl',    'MSI',      'MAG A850GL PCIE5',       115, 850,  '80 Plus Gold',     'ATX 3.0'),
         psu('focusgx850','Seasonic', 'FOCUS GX-850',           140, 850,  '80 Plus Gold',     'ATX 3.0'),
         psu('rm1000x',   'Corsair',  'RM1000x',                190, 1000, '80 Plus Gold',     'ATX 3.1'),
-        psu('dp13-1000', 'be quiet!','Dark Power 13 1000W',    280, 1000, '80 Plus Titanium', 'ATX 3.0')
+        psu('dp13-1000', 'be quiet!','Dark Power 13 1000W',    280, 1000, '80 Plus Titanium', 'ATX 3.0'),
+        psu('rm650e',    'Corsair',  'RM650e',                 90,  650,  '80 Plus Gold',     'ATX 3.0'),
+        psu('a750gl',    'MSI',      'MAG A750GL PCIE5',       90,  750,  '80 Plus Gold',     'ATX 3.0'),
+        psu('rm850e',    'Corsair',  'RM850e',                 125, 850,  '80 Plus Gold',     'ATX 3.0'),
+        psu('pp12m-850', 'be quiet!','Pure Power 12 M 850W',   125, 850,  '80 Plus Gold',     'ATX 3.0'),
+        psu('focusgx1000','Seasonic','FOCUS GX-1000',          180, 1000, '80 Plus Gold',     'ATX 3.0'),
+        psu('hx1500i',   'Corsair',  'HX1500i',                350, 1500, '80 Plus Platinum', 'ATX 3.0')
       );
 
       // Boîtiers : formats acceptés, place pour la carte graphique, le ventirad et le radiateur
-      function box(id, brand, name, price, gpuMax, coolerMax, radMax, look) {
-        return { cat: 'case', id: id, brand: brand, name: name, price: price, formats: ['ATX', 'Micro-ATX', 'Mini-ITX'],
+      // size : 'atx' (moyen tour), 'matx' (cartes Micro-ATX et Mini-ITX) ou 'itx' (Mini-ITX seulement)
+      var CASE_SIZES = {
+        atx:  { label: 'Moyen tour', formats: ['ATX', 'Micro-ATX', 'Mini-ITX'] },
+        matx: { label: 'Compact',    formats: ['Micro-ATX', 'Mini-ITX'] },
+        itx:  { label: 'Mini',       formats: ['Mini-ITX'] }
+      };
+      function box(id, brand, name, price, gpuMax, coolerMax, radMax, look, size) {
+        var s = CASE_SIZES[size || 'atx'];
+        return { cat: 'case', id: id, brand: brand, name: name, price: price, formats: s.formats,
           gpuMax: gpuMax, coolerMax: coolerMax, radMax: radMax,
-          specs: [['Format', 'Moyen tour (ATX, Micro-ATX, Mini-ITX)'], ['Carte graphique', "jusqu'à " + gpuMax + ' mm'],
-                  ['Ventirad', "jusqu'à " + coolerMax + ' mm'], ['Radiateur', "jusqu'à " + radMax + ' mm'], ['Style', look]] };
+          specs: [['Format', s.label + ' (' + s.formats.join(', ') + ')'], ['Carte graphique', "jusqu'à " + gpuMax + ' mm'],
+                  ['Ventirad', "jusqu'à " + coolerMax + ' mm'], ['Radiateur', radMax ? "jusqu'à " + radMax + ' mm' : 'Non'], ['Style', look]] };
       }
       CATALOGUE.push(
         box('h5flow',      'NZXT',        'H5 Flow',               100, 365, 165, 280, 'Façade aérée, vitre latérale'),
@@ -295,7 +343,14 @@
         box('lancool216',  'Lian Li',     'LANCOOL 216',           110, 392, 180, 360, 'Deux ventilateurs de 160 mm'),
         box('pb500dx',     'be quiet!',   'Pure Base 500DX',       115, 369, 190, 360, 'Éclairage en façade'),
         box('north',       'Fractal Design','North',               140, 355, 170, 360, 'Façade en bois'),
-        box('o11vision',   'Lian Li',     'O11 Vision',            150, 455, 167, 360, 'Aquarium, vitres sans montant')
+        box('o11vision',   'Lian Li',     'O11 Vision',            150, 455, 167, 360, 'Aquarium, vitres sans montant'),
+        box('3500x',       'Corsair',     '3500X',                 100, 410, 170, 360, 'Aquarium, deux vitres'),
+        box('h6flow',      'NZXT',        'H6 Flow',               120, 365, 163, 360, 'Aquarium, façade d\'angle'),
+        box('xtproultra',  'Phanteks',    'XT PRO Ultra',          100, 415, 184, 360, 'Façade aérée, quatre ventilateurs'),
+        box('o11evo',      'Lian Li',     'O11 Dynamic EVO',       160, 426, 167, 360, 'Aquarium, configuration inversable'),
+        box('air903max',   'Montech',     'AIR 903 MAX',           100, 400, 180, 360, 'Façade aérée, ventilateurs de 140 mm'),
+        box('a3matx',      'Lian Li',     'A3-mATX',               75,  415, 165, 360, 'Compact, vitre latérale', 'matx'),
+        box('terra',       'Fractal Design','Terra',               180, 322, 77,  0,   'Petit format en aluminium et bois', 'itx')
       );
 
       var BY_ID = {};
@@ -333,7 +388,9 @@
         if (s.cooler && s['case'] && s.cooler.kind === 'air' && s.cooler.height > s['case'].coolerMax)
           err('Le ventirad (' + s.cooler.height + ' mm) est trop haut pour le boîtier (' + s['case'].coolerMax + ' mm).', ['cooler', 'case']);
         if (s.cooler && s['case'] && s.cooler.kind === 'aio' && s.cooler.radiator > s['case'].radMax)
-          err('Le radiateur de ' + s.cooler.radiator + ' mm ne rentre pas dans le boîtier (' + s['case'].radMax + ' mm maximum).', ['cooler', 'case']);
+          err(s['case'].radMax
+            ? 'Le radiateur de ' + s.cooler.radiator + ' mm ne rentre pas dans le boîtier (' + s['case'].radMax + ' mm maximum).'
+            : "Ce boîtier n'accepte pas de watercooling AIO.", ['cooler', 'case']);
         if (s.cpu && !s.gpu && !s.cpu.igpu)
           err("Ce processeur n'a pas de partie graphique : ajoutez une carte graphique.", ['gpu'], false);
         if (s.cpu && !s.cooler && !s.cpu.boxCooler)
@@ -387,7 +444,7 @@
             break;
           case 'cooler':
             if (p.kind === 'aio') {
-              var n = p.radiator / 120, w = n * 40 + 12, x0 = 80 - w / 2;
+              var n = p.radiator >= 360 ? 3 : 2, w = n * 40 + 12, x0 = 80 - w / 2;
               g += '<rect x="' + x0 + '" y="8" width="' + w + '" height="48" rx="5" fill="' + C_BODY + '" stroke="' + C_LINE + '" stroke-width="2"/>';
               for (i = 0; i < n; i++) g += fan(x0 + 26 + i * 40, 32, 17, c);
               g += '<path d="M70 56 C70 74 66 80 72 88 M90 56 C90 74 94 80 88 88" stroke="' + C_LINE + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +

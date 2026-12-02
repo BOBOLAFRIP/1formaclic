@@ -14,7 +14,7 @@ Un site de 5 pages (Accueil, Services, Configurateur, À propos, Contact) pensé
 
 **[Essayer le configurateur](https://bobolafrip.github.io/1formaclic/configurateur.html)**
 
-Le visiteur compose son PC pièce par pièce, parmi 64 composants actuels répartis en 8 catégories :
+Le visiteur compose son PC pièce par pièce, parmi 111 composants actuels répartis en 8 catégories :
 
 - **Compatibilité vérifiée en direct** : socket processeur / carte mère, longueur de la carte graphique, hauteur du ventirad et taille du radiateur par rapport au boîtier, processeur sans partie graphique, processeur vendu sans ventirad.
 - **Consommation estimée** et jauge de charge de l'alimentation, avec une alerte si la marge est trop faible.
