@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurateur PC · 1Formaclic</title>
+  <meta name="description" content="Composez votre PC pièce par pièce : la compatibilité et la puissance de l'alimentation sont vérifiées automatiquement.">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Active les animations, sauf si le visiteur a demandé à les réduire.
+    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="40" height="40">
+        <span>1Formaclic</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="configurateur.html" aria-current="page">Configurateur</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-small" href="contact.html">Nous contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow rise">Configurateur</span>
+        <h1 class="rise rise-2">Composez votre PC.</h1>
+        <p class="lead rise rise-3">Choisissez chaque pièce : la compatibilité et la puissance de l'alimentation sont vérifiées au fur et à mesure. Envoyez ensuite la configuration pour recevoir un devis de montage.</p>
+        <div class="presets rise rise-4" aria-label="Configurations prêtes à l'emploi">
+          <span class="presets-label">Partir d'une base :</span>
+          <button class="chip" type="button" data-preset="bureau">Bureautique</button>
+          <button class="chip" type="button" data-preset="jeu">Jeu en 1440p</button>
+          <button class="chip" type="button" data-preset="creation">Création et streaming</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cfg-section">
+      <div class="container cfg">
+        <div>
+          <ol class="slots" id="slots"></ol>
+          <p class="cfg-note">Prix indicatifs en euros TTC et caractéristiques données à titre d'exemple : elles peuvent varier selon le modèle exact et le revendeur. Les liens Amazon et PcComponentes ouvrent la recherche du produit pour comparer les prix du moment. Le devis confirme les prix.</p>
+        </div>
+
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Votre configuration</h2>
+          <div class="summary-total">
+            <span>Total indicatif</span>
+            <strong id="total">0 €</strong>
+          </div>
+          <div class="summary-power">
+            <div class="summary-power-row"><span>Consommation estimée</span><strong id="power">0 W</strong></div>
+            <div class="meter" aria-hidden="true"><i id="power-bar"></i></div>
+            <p class="summary-small" id="power-note">Choisissez une alimentation pour comparer.</p>
+          </div>
+          <ul class="checks" id="checks" aria-live="polite"></ul>
+          <div class="summary-actions">
+            <button class="btn" type="button" id="quote">Demander un devis</button>
+            <button class="btn btn-ghost" type="button" id="share">Copier le lien</button>
+            <button class="link-btn" type="button" id="reset">Tout effacer</button>
+          </div>
+          <p class="summary-small" id="share-note" role="status"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="picker" id="picker" aria-labelledby="picker-title">
+    <div class="picker-head">
+      <h2 id="picker-title">Choisir</h2>
+      <button class="picker-close" type="button" id="picker-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="picker-tools">
+      <div class="field">
+        <label for="f-search">Rechercher</label>
+        <input id="f-search" type="search" placeholder="Nom, caractéristique…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-brand">Marque</label>
+        <select id="f-brand"></select>
+      </div>
+      <div class="field">
+        <label for="f-sort">Trier par</label>
+        <select id="f-sort">
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+          <option value="name">Nom</option>
+        </select>
+      </div>
+      <label class="check-toggle"><input type="checkbox" id="f-compat" checked> Compatibles uniquement</label>
+    </div>
+    <p class="picker-count" id="picker-count" role="status"></p>
+    <ul class="products" id="products"></ul>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>1Formaclic</strong><br>
+        Montage · Réparation · Conseil informatique
+      </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="configurateur.html">Configurateur</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div>© 2026 1Formaclic</div>
+    </div>
+  </footer>
+
+  <script>
+    // Animations communes du site (en-tête au défilement, apparition des blocs).
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('js')) return;
+      try {
+        var header = document.querySelector('.site-header');
+        var onScroll = function () { header.classList.toggle('scrolled', (window.scrollY || window.pageYOffset) > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      } catch (err) {
+        root.classList.remove('js');
+      }
+    })();
+  </script>
+
+  <script>
+    /* ==========================================================
+       Configurateur PC
+       1. Catalogue   2. Règles de compatibilité   3. Illustrations
+       4. Interface (emplacements, fenêtre de choix, récapitulatif)
+       Le script est intégré à la page, comme sur le reste du site.
+       ========================================================== */
+    (function () {
+      'use strict';
+
+      /* ---------- 1. Catalogue ---------- */
+
+      var CATS = [
+        { id: 'cpu',    label: 'Processeur',      required: true },
+        { id: 'cooler', label: 'Refroidissement', required: false },
+        { id: 'mb',     label: 'Carte mère',      required: true },
+        { id: 'ram',    label: 'Mémoire vive',    required: true },
+        { id: 'gpu',    label: 'Carte graphique', required: false },
+        { id: 'ssd',    label: 'Stockage',        required: true },
+        { id: 'psu',    label: 'Alimentation',    required: true },
+        { id: 'case',   label: 'Boîtier',         required: true }
+      ];
+
+      // Processeurs : socket, puissance max estimée (W), partie graphique, ventirad fourni
+      function cpu(id, brand, name, price, cores, freq, cache, socket, tdp, watts, igpu, boxCooler) {
+        return { cat: 'cpu', id: id, brand: brand, name: name, price: price, socket: socket, watts: watts, igpu: igpu, boxCooler: boxCooler,
+          specs: [['Cœurs / threads', cores], ['Fréquence', freq], ['Cache', cache], ['Socket', socket], ['TDP', tdp],
+                  ['Graphique intégré', igpu ? 'Oui' : 'Non'], ['Ventirad fourni', boxCooler ? 'Oui' : 'Non']] };
+      }
+
+      var CATALOGUE = [
+        cpu('r5-7600',   'AMD',   'Ryzen 5 7600',          170, '6 / 12',  '3,8 à 5,1 GHz', '32 Mo',  'AM5',     '65 W',       88,  true,  true),
+        cpu('r5-9600x',  'AMD',   'Ryzen 5 9600X',         210, '6 / 12',  '3,9 à 5,4 GHz', '32 Mo',  'AM5',     '65 W',       88,  true,  false),
+        cpu('r7-9700x',  'AMD',   'Ryzen 7 9700X',         300, '8 / 16',  '3,8 à 5,5 GHz', '32 Mo',  'AM5',     '65 W',       88,  true,  false),
+        cpu('r7-7800x3d','AMD',   'Ryzen 7 7800X3D',       350, '8 / 16',  '4,2 à 5,0 GHz', '96 Mo',  'AM5',     '120 W',      162, true,  false),
+        cpu('r7-9800x3d','AMD',   'Ryzen 7 9800X3D',       470, '8 / 16',  '4,7 à 5,2 GHz', '96 Mo',  'AM5',     '120 W',      162, true,  false),
+        cpu('r9-9900x',  'AMD',   'Ryzen 9 9900X',         380, '12 / 24', '4,4 à 5,6 GHz', '64 Mo',  'AM5',     '120 W',      162, true,  false),
+        cpu('r9-9950x',  'AMD',   'Ryzen 9 9950X',         540, '16 / 32', '4,3 à 5,7 GHz', '64 Mo',  'AM5',     '170 W',      230, true,  false),
+        cpu('r9-9950x3d','AMD',   'Ryzen 9 9950X3D',       690, '16 / 32', '4,3 à 5,7 GHz', '128 Mo', 'AM5',     '170 W',      230, true,  false),
+        cpu('i5-14400f', 'Intel', 'Core i5-14400F',        140, '10 / 16', '2,5 à 4,7 GHz', '20 Mo',  'LGA1700', '65 à 148 W', 148, false, true),
+        cpu('i7-14700k', 'Intel', 'Core i7-14700K',        360, '20 / 28', '3,4 à 5,6 GHz', '33 Mo',  'LGA1700', '125 à 253 W',253, true,  false),
+        cpu('u5-245k',   'Intel', 'Core Ultra 5 245K',     280, '14 / 14', '4,2 à 5,2 GHz', '24 Mo',  'LGA1851', '125 à 159 W',159, true,  false),
+        cpu('u7-265k',   'Intel', 'Core Ultra 7 265K',     300, '20 / 20', '3,9 à 5,5 GHz', '30 Mo',  'LGA1851', '125 à 250 W',250, true,  false),
+        cpu('u9-285k',   'Intel', 'Core Ultra 9 285K',     580, '24 / 24', '3,7 à 5,7 GHz', '36 Mo',  'LGA1851', '125 à 250 W',250, true,  false)
+      ];
+
+      // Refroidissement : ventirad (hauteur en mm) ou watercooling AIO (taille du radiateur)
+      function air(id, brand, name, price, height, fans) {
+        return { cat: 'cooler', id: id, brand: brand, name: name, price: price, kind: 'air', height: height,
+          specs: [['Type', 'Ventirad'], ['Hauteur', height + ' mm'], ['Ventilation', fans], ['Sockets', 'AM5, LGA1700, LGA1851']] };
+      }
+      function aio(id, brand, name, price, radiator, extra) {
+        return { cat: 'cooler', id: id, brand: brand, name: name, price: price, kind: 'aio', radiator: radiator,
+          specs: [['Type', 'Watercooling AIO'], ['Radiateur', radiator + ' mm'], ['Ventilation', (radiator / 120) + ' × 120 mm'], ['Particularité', extra]] };
+      }
+      CATALOGUE.push(
+        air('ak400',   'DeepCool',    'AK400',                       35,  155, '1 × 120 mm'),
+        air('fz36',    'Arctic',      'Freezer 36',                  35,  159, '2 × 120 mm'),
+        air('pa120se', 'Thermalright','Peerless Assassin 120 SE',    40,  155, '2 × 120 mm, double tour'),
+        air('nhd15g2', 'Noctua',      'NH-D15 G2',                   150, 168, '2 × 140 mm, double tour'),
+        aio('lf3-240', 'Arctic',      'Liquid Freezer III Pro 240',  85,  240, 'Ventilateur de pompe intégré'),
+        aio('lf3-360', 'Arctic',      'Liquid Freezer III Pro 360',  110, 360, 'Ventilateur de pompe intégré'),
+        aio('kraken360','NZXT',       'Kraken 360',                  230, 360, 'Écran LCD sur la pompe')
+      );
+
+      // Cartes mères
+      function mb(id, brand, name, price, socket, chipset, format, wifi) {
+        return { cat: 'mb', id: id, brand: brand, name: name, price: price, socket: socket, format: format, mem: 'DDR5',
+          specs: [['Socket', socket], ['Chipset', chipset], ['Format', format], ['Mémoire', 'DDR5, 4 emplacements'], ['Wi-Fi', wifi]] };
+      }
+      CATALOGUE.push(
+        mb('b650m-prors',  'ASRock',  'B650M Pro RS',                 120, 'AM5',     'B650',  'Micro-ATX', 'Non'),
+        mb('b650-gp',      'MSI',     'B650 GAMING PLUS WIFI',        160, 'AM5',     'B650',  'ATX',       'Wi-Fi 6E'),
+        mb('b850-tuf',     'ASUS',    'TUF GAMING B850-PLUS WIFI',    220, 'AM5',     'B850',  'ATX',       'Wi-Fi 7'),
+        mb('x870-tomahawk','MSI',     'MAG X870 TOMAHAWK WIFI',       300, 'AM5',     'X870',  'ATX',       'Wi-Fi 7'),
+        mb('x870e-strix',  'ASUS',    'ROG STRIX X870E-E GAMING WIFI',480, 'AM5',     'X870E', 'ATX',       'Wi-Fi 7'),
+        mb('b760m-gx',     'Gigabyte','B760M GAMING X AX',            150, 'LGA1700', 'B760',  'Micro-ATX', 'Wi-Fi 6E'),
+        mb('z790-tomahawk','MSI',     'MAG Z790 TOMAHAWK WIFI',       260, 'LGA1700', 'Z790',  'ATX',       'Wi-Fi 6E'),
+        mb('b860-p',       'MSI',     'PRO B860-P WIFI',              170, 'LGA1851', 'B860',  'ATX',       'Wi-Fi 6E'),
+        mb('z890-tuf',     'ASUS',    'TUF GAMING Z890-PLUS WIFI',    300, 'LGA1851', 'Z890',  'ATX',       'Wi-Fi 7')
+      );
+
+      // Mémoire vive
+      function ram(id, brand, name, price, size, kit, speed, cl, rgb) {
+        return { cat: 'ram', id: id, brand: brand, name: name, price: price, mem: 'DDR5',
+          specs: [['Capacité', size + ' (' + kit + ')'], ['Type', 'DDR5'], ['Fréquence', speed], ['Latence', cl], ['Éclairage RGB', rgb ? 'Oui' : 'Non']] };
+      }
+      CATALOGUE.push(
+        ram('fury-16-5600',   'Kingston','FURY Beast 16 Go DDR5-5600',            60,  '16 Go', '2 × 8 Go',  '5600 MT/s', 'CL36', false),
+        ram('fury-32-5600',   'Kingston','FURY Beast 32 Go DDR5-5600',            110, '32 Go', '2 × 16 Go', '5600 MT/s', 'CL36', false),
+        ram('veng-32-6000',   'Corsair', 'Vengeance 32 Go DDR5-6000',             125, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', false),
+        ram('flare-32-6000',  'G.Skill', 'Flare X5 32 Go DDR5-6000',              125, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', false),
+        ram('trident-32-6000','G.Skill', 'Trident Z5 Neo RGB 32 Go DDR5-6000',    145, '32 Go', '2 × 16 Go', '6000 MT/s', 'CL30', true),
+        ram('veng-64-6000',   'Corsair', 'Vengeance RGB 64 Go DDR5-6000',         250, '64 Go', '2 × 32 Go', '6000 MT/s', 'CL30', true)
+      );
+
+      // Cartes graphiques : longueur maximale courante selon les modèles, consommation (W)
+      function gpu(id, brand, name, price, vram, tbp, length) {
+        return { cat: 'gpu', id: id, brand: brand, name: name, price: price, tbp: tbp, length: length,
+          specs: [['Mémoire vidéo', vram], ['Consommation', tbp + ' W'], ['Longueur', "jusqu'à " + length + ' mm selon modèle'], ['Sorties', 'HDMI et DisplayPort']] };
+      }
+      CATALOGUE.push(
+        gpu('rtx5060',    'NVIDIA','GeForce RTX 5060',       320,  '8 Go GDDR7',  145, 250),
+        gpu('rtx5060ti',  'NVIDIA','GeForce RTX 5060 Ti',    450,  '16 Go GDDR7', 180, 280),
+        gpu('rtx5070',    'NVIDIA','GeForce RTX 5070',       600,  '12 Go GDDR7', 250, 300),
+        gpu('rtx5070ti',  'NVIDIA','GeForce RTX 5070 Ti',    850,  '16 Go GDDR7', 300, 330),
+        gpu('rtx5080',    'NVIDIA','GeForce RTX 5080',       1150, '16 Go GDDR7', 360, 340),
+        gpu('rtx5090',    'NVIDIA','GeForce RTX 5090',       2400, '32 Go GDDR7', 575, 360),
+        gpu('rx9060xt',   'AMD',   'Radeon RX 9060 XT 16 Go',380,  '16 Go GDDR6', 160, 280),
+        gpu('rx9070',     'AMD',   'Radeon RX 9070',         600,  '16 Go GDDR6', 220, 320),
+        gpu('rx9070xt',   'AMD',   'Radeon RX 9070 XT',      700,  '16 Go GDDR6', 304, 330),
+        gpu('arcb580',    'Intel', 'Arc B580',               290,  '12 Go GDDR6', 190, 272)
+      );
+
+      // Stockage
+      function ssd(id, brand, name, price, size, iface, read) {
+        return { cat: 'ssd', id: id, brand: brand, name: name, price: price,
+          specs: [['Capacité', size], ['Format', 'M.2 NVMe'], ['Interface', iface], ['Lecture', read]] };
+      }
+      CATALOGUE.push(
+        ssd('nv3-1',      'Kingston', 'NV3 1 To',          70,  '1 To', 'PCIe 4.0', "jusqu'à 6 000 Mo/s"),
+        ssd('p3plus-2',   'Crucial',  'P3 Plus 2 To',      130, '2 To', 'PCIe 4.0', "jusqu'à 5 000 Mo/s"),
+        ssd('990evop-2',  'Samsung',  '990 EVO Plus 2 To', 150, '2 To', 'PCIe 4.0', "jusqu'à 7 250 Mo/s"),
+        ssd('sn850x-2',   'WD',       'WD_BLACK SN850X 2 To',160,'2 To','PCIe 4.0', "jusqu'à 7 300 Mo/s"),
+        ssd('990pro-2',   'Samsung',  '990 PRO 2 To',      190, '2 To', 'PCIe 4.0', "jusqu'à 7 450 Mo/s"),
+        ssd('990pro-4',   'Samsung',  '990 PRO 4 To',      350, '4 To', 'PCIe 4.0', "jusqu'à 7 450 Mo/s"),
+        ssd('t705-2',     'Crucial',  'T705 2 To',         300, '2 To', 'PCIe 5.0', "jusqu'à 14 500 Mo/s")
+      );
+
+      // Alimentations
+      function psu(id, brand, name, price, watts, cert, std) {
+        return { cat: 'psu', id: id, brand: brand, name: name, price: price, watts: watts,
+          specs: [['Puissance', watts + ' W'], ['Certification', cert], ['Câbles', 'Modulaires'], ['Norme', std]] };
+      }
+      CATALOGUE.push(
+        psu('pp12m-650', 'be quiet!','Pure Power 12 M 650W',   95,  650,  '80 Plus Gold',     'ATX 3.0'),
+        psu('rm750e',    'Corsair',  'RM750e',                 110, 750,  '80 Plus Gold',     'ATX 3.0'),
+        psu('a850gl',    'MSI',      'MAG A850GL PCIE5',       115, 850,  '80 Plus Gold',     'ATX 3.0'),
+        psu('focusgx850','Seasonic', 'FOCUS GX-850',           140, 850,  '80 Plus Gold',     'ATX 3.0'),
+        psu('rm1000x',   'Corsair',  'RM1000x',                190, 1000, '80 Plus Gold',     'ATX 3.1'),
+        psu('dp13-1000', 'be quiet!','Dark Power 13 1000W',    280, 1000, '80 Plus Titanium', 'ATX 3.0')
+      );
+
+      // Boîtiers : formats acceptés, place pour la carte graphique, le ventirad et le radiateur
+      function box(id, brand, name, price, gpuMax, coolerMax, radMax, look) {
+        return { cat: 'case', id: id, brand: brand, name: name, price: price, formats: ['ATX', 'Micro-ATX', 'Mini-ITX'],
+          gpuMax: gpuMax, coolerMax: coolerMax, radMax: radMax,
+          specs: [['Format', 'Moyen tour (ATX, Micro-ATX, Mini-ITX)'], ['Carte graphique', "jusqu'à " + gpuMax + ' mm'],
+                  ['Ventirad', "jusqu'à " + coolerMax + ' mm'], ['Radiateur', "jusqu'à " + radMax + ' mm'], ['Style', look]] };
+      }
+      CATALOGUE.push(
+        box('h5flow',      'NZXT',        'H5 Flow',               100, 365, 165, 280, 'Façade aérée, vitre latérale'),
+        box('4000d',       'Corsair',     '4000D Airflow',         105, 360, 170, 360, 'Façade aérée, vitre latérale'),
+        box('lancool216',  'Lian Li',     'LANCOOL 216',           110, 392, 180, 360, 'Deux ventilateurs de 160 mm'),
+        box('pb500dx',     'be quiet!',   'Pure Base 500DX',       115, 369, 190, 360, 'Éclairage en façade'),
+        box('north',       'Fractal Design','North',               140, 355, 170, 360, 'Façade en bois'),
+        box('o11vision',   'Lian Li',     'O11 Vision',            150, 455, 167, 360, 'Aquarium, vitres sans montant')
+      );
+
+      var BY_ID = {};
+      CATALOGUE.forEach(function (p) { BY_ID[p.id] = p; });
+
+      var PRESETS = {
+        bureau:   { cpu: 'r5-7600',    mb: 'b650m-prors',  ram: 'fury-16-5600', ssd: 'nv3-1',    psu: 'pp12m-650', 'case': 'h5flow' },
+        jeu:      { cpu: 'r7-9800x3d', cooler: 'pa120se',  mb: 'b850-tuf',      ram: 'flare-32-6000', gpu: 'rtx5070ti', ssd: 'sn850x-2', psu: 'rm750e', 'case': 'lancool216' },
+        creation: { cpu: 'r9-9950x',   cooler: 'lf3-360',  mb: 'x870-tomahawk', ram: 'veng-64-6000',  gpu: 'rtx5080',   ssd: '990pro-4', psu: 'rm1000x', 'case': 'o11vision' }
+      };
+
+      /* ---------- 2. Règles de compatibilité ---------- */
+
+      // Consommation : CPU + GPU + environ 50 W pour la carte mère, la mémoire, le stockage et les ventilateurs
+      function estimatePower(s) {
+        if (!s.cpu && !s.gpu) return 0;
+        return 50 + (s.cpu ? s.cpu.watts : 0) + (s.gpu ? s.gpu.tbp : 0);
+      }
+
+      // Chaque problème indique les catégories concernées (cats).
+      // pick:false = pièce manquante plutôt qu'incompatibilité : ne bloque pas le choix.
+      function check(s) {
+        var out = [];
+        function err(msg, cats, pick) { out.push({ lvl: 'err', msg: msg, cats: cats, pick: pick !== false }); }
+        function warn(msg, cats) { out.push({ lvl: 'warn', msg: msg, cats: cats, pick: false }); }
+
+        if (s.cpu && s.mb && s.cpu.socket !== s.mb.socket)
+          err('Le processeur (' + s.cpu.socket + ') ne rentre pas sur la carte mère (' + s.mb.socket + ').', ['cpu', 'mb']);
+        if (s.ram && s.mb && s.ram.mem !== s.mb.mem)
+          err('La mémoire (' + s.ram.mem + ') ne correspond pas à la carte mère (' + s.mb.mem + ').', ['ram', 'mb']);
+        if (s.mb && s['case'] && s['case'].formats.indexOf(s.mb.format) < 0)
+          err('La carte mère ' + s.mb.format + ' ne rentre pas dans ce boîtier.', ['mb', 'case']);
+        if (s.gpu && s['case'] && s.gpu.length > s['case'].gpuMax)
+          err('La carte graphique (' + s.gpu.length + ' mm) est trop longue pour le boîtier (' + s['case'].gpuMax + ' mm).', ['gpu', 'case']);
+        if (s.cooler && s['case'] && s.cooler.kind === 'air' && s.cooler.height > s['case'].coolerMax)
+          err('Le ventirad (' + s.cooler.height + ' mm) est trop haut pour le boîtier (' + s['case'].coolerMax + ' mm).', ['cooler', 'case']);
+        if (s.cooler && s['case'] && s.cooler.kind === 'aio' && s.cooler.radiator > s['case'].radMax)
+          err('Le radiateur de ' + s.cooler.radiator + ' mm ne rentre pas dans le boîtier (' + s['case'].radMax + ' mm maximum).', ['cooler', 'case']);
+        if (s.cpu && !s.gpu && !s.cpu.igpu)
+          err("Ce processeur n'a pas de partie graphique : ajoutez une carte graphique.", ['gpu'], false);
+        if (s.cpu && !s.cooler && !s.cpu.boxCooler)
+          err('Ce processeur est vendu sans ventirad : choisissez un refroidissement.', ['cooler'], false);
+
+        var need = estimatePower(s);
+        if (s.psu && need) {
+          if (s.psu.watts < need)
+            err("L'alimentation (" + s.psu.watts + ' W) est trop faible : environ ' + need + ' W nécessaires.', ['psu', 'gpu', 'cpu']);
+          else if (s.psu.watts < need * 1.25)
+            warn("Marge faible sur l'alimentation : visez au moins " + roundUp(need * 1.25) + ' W.', ['psu']);
+        }
+        if (s.cpu && s.cooler && s.cpu.watts >= 230 && s.cooler.kind === 'air' && s.cooler.price < 60)
+          warn('Ventirad léger pour ce processeur : il risque de chauffer et de baisser en fréquence.', ['cooler']);
+        return out;
+      }
+
+      function roundUp(w) { return Math.ceil(w / 50) * 50; }
+
+      /* ---------- 3. Illustrations (dessinées en SVG, une par catégorie) ---------- */
+
+      var BRAND_COLORS = { AMD: '#ff5a4e', Intel: '#3fa9ff', NVIDIA: '#76b900' };
+      var C_BODY = '#1b1f29', C_LINE = '#3a4150', C_SOFT = '#2a303d', C_MUTED = '#9aa1ad';
+
+      function fan(cx, cy, r, c) {
+        var blades = '';
+        for (var i = 0; i < 7; i++) {
+          var a = i * Math.PI * 2 / 7;
+          blades += '<path d="M' + cx + ' ' + cy + ' Q' + (cx + Math.cos(a) * r * 0.9).toFixed(1) + ' ' + (cy + Math.sin(a) * r * 0.9).toFixed(1) +
+                    ' ' + (cx + Math.cos(a + 0.7) * r * 0.85).toFixed(1) + ' ' + (cy + Math.sin(a + 0.7) * r * 0.85).toFixed(1) + '" stroke="' + C_MUTED + '" stroke-width="2" fill="none" opacity=".55"/>';
+        }
+        return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#0d0f14" stroke="' + C_LINE + '" stroke-width="2"/>' + blades +
+               '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.28).toFixed(1) + '" fill="' + C_SOFT + '" stroke="' + c + '" stroke-width="1.5"/>';
+      }
+
+      function art(p) {
+        var c = BRAND_COLORS[p.brand] || '#3d9bff';
+        var g = '';
+        var i;
+        switch (p.cat) {
+          case 'cpu':
+            for (i = 0; i < 8; i++) {
+              var o = 50 + i * 8.6;
+              g += '<rect x="' + o + '" y="10" width="3" height="8" fill="' + C_MUTED + '"/><rect x="' + o + '" y="92" width="3" height="8" fill="' + C_MUTED + '"/>' +
+                   '<rect x="35" y="' + (o - 30) + '" width="8" height="3" fill="' + C_MUTED + '"/><rect x="117" y="' + (o - 30) + '" width="8" height="3" fill="' + C_MUTED + '"/>';
+            }
+            g += '<rect x="42" y="17" width="76" height="76" rx="6" fill="' + C_BODY + '" stroke="' + C_LINE + '" stroke-width="2"/>' +
+                 '<rect x="54" y="29" width="52" height="52" rx="4" fill="' + C_SOFT + '"/>' +
+                 '<rect x="62" y="37" width="36" height="36" rx="3" fill="' + c + '" opacity=".85"/>' +
+                 '<path d="M68 55h24M80 43v24" stroke="#0d0f14" stroke-width="2" opacity=".5"/>';
+            break;
+          case 'cooler':
+            if (p.kind === 'aio') {
+              var n = p.radiator / 120, w = n * 40 + 12, x0 = 80 - w / 2;
+              g += '<rect x="' + x0 + '" y="8" width="' + w + '" height="48" rx="5" fill="' + C_BODY + '" stroke="' + C_LINE + '" stroke-width="2"/>';
+              for (i = 0; i < n; i++) g += fan(x0 + 26 + i * 40, 32, 17, c);
+              g += '<path d="M70 56 C70 74 66 80 72 88 M90 56 C90 74 94 80 88 88" stroke="' + C_LINE + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+                   '<circle cx="80" cy="94" r="13" fill="' + C_BODY + '" stroke="' + c + '" stroke-width="3"/><circle cx="80" cy="94" r="6" fill="' + c + '" opacity=".6"/>';
+            } else {
+              g += '<path d="M62 98 C62 70 58 40 60 14 M74 98 V14 M86 98 V14 M98 98 C98 70 102 40 100 14" stroke="#b9875a" stroke-width="4" fill="none" opacity=".8"/>';
+              for (i = 0; i < 13; i++) g += '<rect x="44" y="' + (14 + i * 5.6) + '" width="72" height="2.4" fill="' + C_MUTED + '" opacity=".6"/>';
+              g += fan(80, 50, 30, c) + '<rect x="58" y="96" width="44" height="8" rx="2" fill="' + C_SOFT + '" stroke="' + C_LINE + '"/>';
+            }
+            break;
+          case 'mb':
+            g += '<rect x="24" y="6" width="112" height="98" rx="4" fill="#141a16" stroke="' + C_LINE + '" stroke-width="2"/>' +
+                 '<rect x="58" y="16" width="30" height="30" rx="2" fill="' + C_SOFT + '" stroke="' + C_MUTED + '"/>' +
+                 '<rect x="66" y="24" width="14" height="14" fill="' + c + '" opacity=".7"/>';
+            for (i = 0; i < 4; i++) g += '<rect x="' + (98 + i * 7) + '" y="12" width="4" height="42" rx="1" fill="' + (i % 2 ? C_LINE : C_MUTED) + '"/>';
+            g += '<rect x="30" y="12" width="20" height="38" rx="2" fill="' + C_SOFT + '"/>' +
+                 '<rect x="32" y="62" width="96" height="6" rx="1" fill="' + C_MUTED + '" opacity=".7"/>' +
+                 '<rect x="32" y="80" width="96" height="5" rx="1" fill="' + C_LINE + '"/>' +
+                 '<rect x="98" y="88" width="30" height="12" rx="2" fill="' + c + '" opacity=".55"/>';
+            break;
+          case 'ram':
+            for (i = 0; i < 2; i++) {
+              var y = 26 + i * 32, k;
+              g += '<rect x="12" y="' + y + '" width="136" height="24" rx="3" fill="' + C_BODY + '" stroke="' + C_LINE + '" stroke-width="2"/>' +
+                   '<rect x="12" y="' + y + '" width="136" height="5" rx="2" fill="' + c + '" opacity=".75"/>';
+              for (k = 0; k < 8; k++) g += '<rect x="' + (20 + k * 16) + '" y="' + (y + 9) + '" width="11" height="9" rx="1" fill="' + C_SOFT + '"/>';
+              for (k = 0; k < 30; k++) g += '<rect x="' + (16 + k * 4.4) + '" y="' + (y + 20) + '" width="2.2" height="4" fill="#c9a24a" opacity=".7"/>';
+            }
+            break;
+          case 'gpu':
+            g += '<rect x="6" y="30" width="6" height="52" rx="1" fill="' + C_MUTED + '" opacity=".6"/>' +
+                 '<rect x="12" y="24" width="140" height="62" rx="8" fill="' + C_BODY + '" stroke="' + C_LINE + '" stroke-width="2"/>' +
+                 fan(48, 55, 22, c) + fan(112, 55, 22, c) +
+                 '<rect x="12" y="84" width="140" height="4" rx="2" fill="' + c + '" opacity=".8"/>' +
+                 '<rect x="40" y="88" width="72" height="6" fill="#c9a24a" opacity=".6"/>';
+            break;
+          case 'ssd':
+            g += '<rect x="10" y="40" width="140" height="28" rx="3" fill="#123024" stroke="' + C_LINE + '" stroke-width="2"/>' +
+                 '<rect x="28" y="46" width="30" height="16" rx="1" fill="' + C_SOFT + '"/><rect x="64" y="46" width="30" height="16" rx="1" fill="' + C_SOFT + '"/>' +
+                 '<rect x="100" y="44" width="36" height="20" rx="2" fill="' + c + '" opacity=".75"/>' +
+                 '<rect x="10" y="44" width="8" height="20" fill="#c9a24a" opacity=".7"/><circle cx="146" cy="54" r="3" fill="#0d0f14"/>';
+            break;
+          case 'psu':
+            g += '<rect x="22" y="14" width="116" height="82" rx="5" fill="' + C_BODY + '" stroke="' + C_LINE + '" stroke-width="2"/>' +
+                 '<circle cx="80" cy="55" r="32" fill="#0d0f14" stroke="' + C_LINE + '" stroke-width="2"/>';
+            for (i = 1; i < 5; i++) g += '<circle cx="80" cy="55" r="' + (i * 7) + '" fill="none" stroke="' + C_MUTED + '" opacity=".35"/>';
+            g += '<path d="M48 55h64M80 23v64" stroke="' + C_MUTED + '" opacity=".35"/>' +
+                 '<rect x="26" y="18" width="20" height="8" rx="1" fill="' + c + '" opacity=".75"/>';
+            break;
+          case 'case':
+            g += '<rect x="44" y="4" width="72" height="102" rx="6" fill="' + C_BODY + '" stroke="' + C_LINE + '" stroke-width="2"/>' +
+                 '<rect x="50" y="10" width="46" height="90" rx="3" fill="' + c + '" opacity=".1" stroke="' + C_LINE + '"/>' +
+                 fan(106, 28, 7, c) + fan(106, 50, 7, c) + fan(106, 72, 7, c) +
+                 '<rect x="56" y="22" width="26" height="22" rx="2" fill="' + C_SOFT + '"/><rect x="56" y="56" width="34" height="8" rx="2" fill="' + C_LINE + '"/>' +
+                 '<rect x="47" y="10" width="2" height="90" fill="' + c + '" opacity=".8"/>';
+            break;
+        }
+        return '<svg viewBox="0 0 160 110" role="img" aria-label="Illustration : ' + esc(catLabel(p.cat)) + '">' + g + '</svg>';
+      }
+
+      /* ---------- 4. Interface ---------- */
+
+      var sel = {};               // catégorie -> produit choisi
+      var currentCat = null;      // catégorie ouverte dans la fenêtre de choix
+
+      var $ = function (id) { return document.getElementById(id); };
+      var slotsEl = $('slots'), picker = $('picker'), productsEl = $('products');
+      var fSearch = $('f-search'), fBrand = $('f-brand'), fSort = $('f-sort'), fCompat = $('f-compat');
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+      function euros(n) { return n.toLocaleString('fr-FR') + ' €'; }
+      function catLabel(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].label; return id; }
+      function fullName(p) { return p.brand + ' ' + p.name; }
+
+      // Liens vers les revendeurs : recherche du produit sur chaque site (ouverts dans un nouvel onglet)
+      var SHOPS = [
+        { name: 'Amazon',        url: 'https://www.amazon.fr/s?k=' },
+        { name: 'PcComponentes', url: 'https://www.pccomponentes.fr/search/?query=' }
+      ];
+      function shopLinks(p) {
+        return '<span class="shops">' + SHOPS.map(function (s) {
+          return '<a class="shop" href="' + s.url + encodeURIComponent(fullName(p)) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(s.name) + '<span class="sr-only"> : voir ' + esc(fullName(p)) + ' (nouvel onglet)</span> ↗</a>';
+        }).join('') + '</span>';
+      }
+
+      // Problèmes bloquants que provoquerait ce produit avec le reste de la configuration
+      function conflictsFor(p) {
+        var s = Object.assign({}, sel);
+        s[p.cat] = p;
+        return check(s).filter(function (i) { return i.lvl === 'err' && i.pick && i.cats.indexOf(p.cat) >= 0; });
+      }
+
+      function renderSlots() {
+        var issues = check(sel);
+        slotsEl.innerHTML = CATS.map(function (c) {
+          var p = sel[c.id];
+          var bad = issues.some(function (i) { return i.lvl === 'err' && i.pick && i.cats.indexOf(c.id) >= 0 && p; });
+          var hint = c.id === 'cooler' && sel.cpu && sel.cpu.boxCooler ? 'Facultatif : un ventirad est fourni avec le processeur'
+                   : c.id === 'gpu' && (!sel.cpu || sel.cpu.igpu) ? 'Facultative si le processeur a une partie graphique'
+                   : c.required ? 'À choisir' : 'Facultatif';
+          return '<li class="slot' + (p ? ' filled' : '') + (bad ? ' bad' : '') + '">' +
+            '<div class="slot-art">' + (p ? art(p) : art({ cat: c.id, brand: '', kind: 'air', radiator: 240 })) + '</div>' +
+            '<div class="slot-body">' +
+              '<span class="slot-cat">' + esc(c.label) + '</span>' +
+              (p ? '<strong class="slot-name">' + esc(fullName(p)) + '</strong>' +
+                   '<span class="slot-specs">' + esc(p.specs.slice(0, 3).map(function (s) { return s[1]; }).join(' · ')) + '</span>'
+                 : '<span class="slot-empty">' + esc(hint) + '</span>') +
+            '</div>' +
+            '<div class="slot-side">' +
+              (p ? '<span class="slot-price">' + euros(p.price) + '</span>' : '') +
+              '<button class="btn btn-small' + (p ? ' btn-ghost' : '') + '" type="button" data-open="' + c.id + '">' + (p ? 'Changer' : 'Choisir') +
+                '<span class="sr-only"> : ' + esc(c.label) + '</span></button>' +
+              (p ? '<button class="link-btn" type="button" data-remove="' + c.id + '">Retirer<span class="sr-only"> : ' + esc(c.label) + '</span></button>' : '') +
+              (p ? shopLinks(p) : '') +
+            '</div>' +
+          '</li>';
+        }).join('');
+      }
+
+      function renderSummary() {
+        var total = 0, count = 0;
+        CATS.forEach(function (c) { if (sel[c.id]) { total += sel[c.id].price; count++; } });
+        $('total').textContent = euros(total);
+
+        var need = estimatePower(sel);
+        $('power').textContent = need + ' W';
+        var bar = $('power-bar'), note = $('power-note');
+        if (sel.psu && need) {
+          var ratio = need / sel.psu.watts;
+          bar.style.width = Math.min(100, ratio * 100).toFixed(0) + '%';
+          bar.className = ratio > 1 ? 'over' : ratio > 0.8 ? 'tight' : '';
+          note.textContent = Math.round(ratio * 100) + ' % de l\'alimentation de ' + sel.psu.watts + ' W.';
+        } else {
+          bar.style.width = '0';
+          bar.className = '';
+          note.textContent = need ? 'Alimentation conseillée : ' + roundUp(need * 1.25) + ' W ou plus.' : 'Choisissez un processeur pour estimer la consommation.';
+        }
+
+        var items = check(sel).map(function (i) { return '<li class="' + i.lvl + '">' + esc(i.msg) + '</li>'; });
+        var missing = CATS.filter(function (c) { return c.required && !sel[c.id]; }).map(function (c) { return c.label.toLowerCase(); });
+        if (missing.length) items.push('<li class="todo">Reste à choisir : ' + esc(missing.join(', ')) + '.</li>');
+        if (!items.length && count) items.push('<li class="ok">Tout est compatible. La configuration est prête à être montée.</li>');
+        $('checks').innerHTML = items.join('');
+      }
+
+      function render() {
+        renderSlots();
+        renderSummary();
+        saveToUrl();
+      }
+
+      /* Fenêtre de choix */
+
+      function openPicker(cat) {
+        currentCat = cat;
+        $('picker-title').textContent = catLabel(cat);
+        var brands = [];
+        CATALOGUE.forEach(function (p) { if (p.cat === cat && brands.indexOf(p.brand) < 0) brands.push(p.brand); });
+        brands.sort();
+        fBrand.innerHTML = '<option value="">Toutes</option>' + brands.map(function (b) { return '<option>' + esc(b) + '</option>'; }).join('');
+        fSearch.value = '';
+        renderProducts();
+        if (typeof picker.showModal === 'function') picker.showModal(); else picker.setAttribute('open', '');
+        productsEl.scrollTop = 0;
+      }
+
+      function closePicker() {
+        if (typeof picker.close === 'function') picker.close(); else picker.removeAttribute('open');
+      }
+
+      function renderProducts() {
+        var q = fSearch.value.trim().toLowerCase();
+        var list = CATALOGUE.filter(function (p) {
+          if (p.cat !== currentCat) return false;
+          if (fBrand.value && p.brand !== fBrand.value) return false;
+          if (q) {
+            var text = (fullName(p) + ' ' + p.specs.map(function (s) { return s[1]; }).join(' ')).toLowerCase();
+            if (text.indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+        var hidden = 0;
+        list = list.map(function (p) { return { p: p, conflicts: conflictsFor(p) }; }).filter(function (x) {
+          if (fCompat.checked && x.conflicts.length) { hidden++; return false; }
+          return true;
+        });
+        list.sort(function (a, b) {
+          if (fSort.value === 'price-desc') return b.p.price - a.p.price;
+          if (fSort.value === 'name') return fullName(a.p).localeCompare(fullName(b.p), 'fr');
+          return a.p.price - b.p.price;
+        });
+
+        $('picker-count').textContent = list.length + ' produit' + (list.length > 1 ? 's' : '') +
+          (hidden ? ' · ' + hidden + ' masqué' + (hidden > 1 ? 's' : '') + ' car incompatible' + (hidden > 1 ? 's' : '') : '');
+
+        var chosen = sel[currentCat];
+        productsEl.innerHTML = list.length ? list.map(function (x) {
+          var p = x.p, isChosen = chosen && chosen.id === p.id;
+          return '<li class="product' + (x.conflicts.length ? ' incompatible' : '') + (isChosen ? ' chosen' : '') + '">' +
+            '<div class="product-art">' + art(p) + '</div>' +
+            '<div class="product-body">' +
+              '<span class="product-brand">' + esc(p.brand) + '</span>' +
+              '<h3>' + esc(p.name) + '</h3>' +
+              '<dl class="specs">' + p.specs.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' +
+              (x.conflicts.length ? '<p class="product-warn">' + esc(x.conflicts[0].msg) + '</p>' : '') +
+            '</div>' +
+            '<div class="product-side">' +
+              '<span class="product-price">' + euros(p.price) + '</span>' +
+              '<button class="btn btn-small' + (isChosen ? ' btn-ghost' : '') + '" type="button" data-pick="' + p.id + '">' + (isChosen ? 'Choisi' : 'Choisir') +
+                '<span class="sr-only"> : ' + esc(fullName(p)) + '</span></button>' +
+              shopLinks(p) +
+            '</div>' +
+          '</li>';
+        }).join('') : '<li class="product-none">Aucun produit ne correspond. Décochez « Compatibles uniquement » ou changez de filtre.</li>';
+      }
+
+      /* Lien partageable : la configuration est enregistrée dans l'adresse (#cpu=...&gpu=...) */
+
+      function saveToUrl() {
+        var parts = CATS.filter(function (c) { return sel[c.id]; }).map(function (c) { return c.id + '=' + sel[c.id].id; });
+        var hash = parts.length ? '#' + parts.join('&') : '';
+        try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { /* ignoré */ }
+      }
+
+      function loadFromUrl() {
+        location.hash.replace(/^#/, '').split('&').forEach(function (kv) {
+          var bits = kv.split('='), p = BY_ID[decodeURIComponent(bits[1] || '')];
+          if (p && p.cat === bits[0]) sel[p.cat] = p;
+        });
+      }
+
+      function applyPreset(name) {
+        var preset = PRESETS[name];
+        sel = {};
+        Object.keys(preset).forEach(function (cat) { sel[cat] = BY_ID[preset[cat]]; });
+        render();
+      }
+
+      /* Devis : prépare un e-mail avec la liste des pièces */
+
+      function sendQuote() {
+        var lines = CATS.filter(function (c) { return sel[c.id]; }).map(function (c) {
+          return '- ' + c.label + ' : ' + fullName(sel[c.id]) + ' (' + euros(sel[c.id].price) + ')';
+        });
+        if (!lines.length) { $('share-note').textContent = "Choisissez au moins une pièce avant de demander un devis."; return; }
+        var total = 0;
+        CATS.forEach(function (c) { if (sel[c.id]) total += sel[c.id].price; });
+        var body = 'Bonjour,\n\nJe souhaite un devis de montage pour cette configuration :\n\n' + lines.join('\n') +
+          '\n\nTotal indicatif : ' + euros(total) + '\nLien : ' + location.href + '\n\nMerci !';
+        window.location.href = 'mailto:borisbernardi@icloud.com?subject=' + encodeURIComponent('[1Formaclic] Devis configuration PC') +
+          '&body=' + encodeURIComponent(body);
+      }
+
+      function share() {
+        var note = $('share-note');
+        var done = function () { note.textContent = 'Lien copié : il ouvre cette configuration.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(done, function () { note.textContent = 'Copiez l\'adresse de la page pour partager.'; });
+        } else {
+          note.textContent = 'Copiez l\'adresse de la page pour partager.';
+        }
+      }
+
+      /* Événements */
+
+      slotsEl.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.open) openPicker(b.dataset.open);
+        if (b.dataset.remove) { delete sel[b.dataset.remove]; render(); }
+      });
+
+      productsEl.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-pick]');
+        if (!b) return;
+        sel[currentCat] = BY_ID[b.dataset.pick];
+        render();
+        closePicker();
+        var next = slotsEl.querySelector('[data-open="' + currentCat + '"]');
+        if (next) next.focus();
+      });
+
+      [fSearch, fBrand, fSort, fCompat].forEach(function (el) {
+        el.addEventListener(el === fSearch ? 'input' : 'change', renderProducts);
+      });
+
+      $('picker-close').addEventListener('click', closePicker);
+      picker.addEventListener('click', function (e) { if (e.target === picker) closePicker(); }); // clic sur le fond
+
+      [].forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
+        b.addEventListener('click', function () { applyPreset(b.dataset.preset); });
+      });
+
+      $('quote').addEventListener('click', sendQuote);
+      $('share').addEventListener('click', share);
+      $('reset').addEventListener('click', function () { sel = {}; $('share-note').textContent = ''; render(); });
+
+      loadFromUrl();
+      render();
+    })();
+  </script>
+</body>
+</html>
