@@ -52,7 +52,7 @@
       <div class="container cfg">
         <div>
           <ol class="slots" id="slots"></ol>
-          <p class="cfg-note">Prix relevés sur Amazon.fr le 3 décembre 2026, en euros TTC, arrondis à l'euro. Ils changent souvent : les liens Amazon et PcComponentes ouvrent la recherche du produit pour voir le prix du moment. Pour une carte graphique, le prix est celui du modèle le moins cher trouvé ce jour-là. Les caractéristiques peuvent varier selon le modèle exact. Le devis confirme les prix.</p>
+          <p class="cfg-note">Prix relevés sur Amazon.fr le 3 décembre 2026, en euros TTC, arrondis à l'euro. Ils changent souvent : les liens Amazon et PcComponentes ouvrent la recherche du produit pour voir le prix du moment. Pour une carte graphique, le prix est celui du modèle le moins cher trouvé ce jour-là. Les caractéristiques peuvent varier selon le modèle exact. Photos des produits : Amazon.fr ; pour une carte graphique, la photo montre un modèle parmi d'autres. Le devis confirme les prix.</p>
         </div>
 
         <aside class="summary" aria-labelledby="summary-title">
@@ -341,8 +341,18 @@
         box('a3matx',      'Lian Li',     'A3-mATX',               73,  415, 165, 360, 'Compact, vitre latérale', 'matx')
       );
 
+      // Prix relevés sur PcComponentes.fr (produit neuf), par identifiant : { 'r5-9600x': 149, ... }.
+      // Vide pour l'instant : seul le lien de recherche PcComponentes est affiché.
+      var PCC = {};
+
+      // Le prix donné dans le catalogue est celui d'Amazon.fr ; le prix retenu est le moins cher des deux.
       var BY_ID = {};
-      CATALOGUE.forEach(function (p) { BY_ID[p.id] = p; });
+      CATALOGUE.forEach(function (p) {
+        p.amz = p.price;
+        p.pcc = PCC[p.id] || null;
+        p.price = p.pcc ? Math.min(p.amz, p.pcc) : p.amz;
+        BY_ID[p.id] = p;
+      });
 
       var PRESETS = {
         bureau:   { cpu: 'r5-7600',    mb: 'b650m-prors',  ram: 'fury-16-5600', ssd: 'nv3-1',    psu: 'rm650e', 'case': 'h5flow' },
@@ -512,16 +522,36 @@
       function fullName(p) { return p.brand + ' ' + p.name; }
 
       // Liens vers les revendeurs : recherche du produit sur chaque site (ouverts dans un nouvel onglet)
+      // Chaque lien affiche le prix relevé chez ce revendeur ; le moins cher est mis en avant.
       var SHOPS = [
-        { name: 'Amazon',        url: 'https://www.amazon.fr/s?k=' },
-        { name: 'PcComponentes', url: 'https://www.pccomponentes.fr/search/?query=' }
+        { key: 'amz', name: 'Amazon',        url: 'https://www.amazon.fr/s?k=' },
+        { key: 'pcc', name: 'PcComponentes', url: 'https://www.pccomponentes.fr/search/?query=' }
       ];
       function shopLinks(p) {
+        var both = p.amz && p.pcc;
         return '<span class="shops">' + SHOPS.map(function (s) {
-          return '<a class="shop" href="' + s.url + encodeURIComponent(fullName(p)) + '" target="_blank" rel="noopener noreferrer">' +
-            esc(s.name) + '<span class="sr-only"> : voir ' + esc(fullName(p)) + ' (nouvel onglet)</span> ↗</a>';
+          var price = p[s.key];
+          var best = both && price === p.price;
+          return '<a class="shop' + (best ? ' best' : '') + '" href="' + s.url + encodeURIComponent(fullName(p)) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(s.name) + (price ? '<span class="shop-price">' + euros(price) + '</span>' : '') +
+            '<span class="sr-only"> : voir ' + esc(fullName(p)) + (best ? ', prix le plus bas' : '') + ' (nouvel onglet)</span> ↗</a>';
         }).join('') + '</span>';
       }
+
+      // Photo du produit (assets/produits/<id>.jpg) ; l'illustration SVG reste en secours.
+      var NO_PHOTO = ['b760m-gx'];   // pas de photo fiable trouvée pour ce modèle
+      function visual(p, cls) {
+        if (NO_PHOTO.indexOf(p.id) >= 0) return '<div class="' + cls + '">' + art(p) + '</div>';
+        return '<div class="' + cls + ' photo"><img src="assets/produits/' + p.id + '.jpg" alt="Photo : ' + esc(fullName(p)) +
+          '" loading="lazy" decoding="async" data-art="' + p.id + '"></div>';
+      }
+      document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG' || !img.dataset.art || !BY_ID[img.dataset.art]) return;
+        var box = img.parentNode;
+        box.classList.remove('photo');
+        box.innerHTML = art(BY_ID[img.dataset.art]);
+      }, true);
 
       // Problèmes bloquants que provoquerait ce produit avec le reste de la configuration
       function conflictsFor(p) {
@@ -539,7 +569,7 @@
                    : c.id === 'gpu' && (!sel.cpu || sel.cpu.igpu) ? 'Facultative si le processeur a une partie graphique'
                    : c.required ? 'À choisir' : 'Facultatif';
           return '<li class="slot' + (p ? ' filled' : '') + (bad ? ' bad' : '') + '">' +
-            '<div class="slot-art">' + (p ? art(p) : art({ cat: c.id, brand: '', kind: 'air', radiator: 240 })) + '</div>' +
+            (p ? visual(p, 'slot-art') : '<div class="slot-art">' + art({ cat: c.id, brand: '', kind: 'air', radiator: 240 }) + '</div>') +
             '<div class="slot-body">' +
               '<span class="slot-cat">' + esc(c.label) + '</span>' +
               (p ? '<strong class="slot-name">' + esc(fullName(p)) + '</strong>' +
@@ -637,7 +667,7 @@
         productsEl.innerHTML = list.length ? list.map(function (x) {
           var p = x.p, isChosen = chosen && chosen.id === p.id;
           return '<li class="product' + (x.conflicts.length ? ' incompatible' : '') + (isChosen ? ' chosen' : '') + '">' +
-            '<div class="product-art">' + art(p) + '</div>' +
+            visual(p, 'product-art') +
             '<div class="product-body">' +
               '<span class="product-brand">' + esc(p.brand) + '</span>' +
               '<h3>' + esc(p.name) + '</h3>' +
