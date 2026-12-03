@@ -1215,8 +1215,17 @@ summary:focus-visible {
 
 .slot-art svg, .product-art svg { width: 100%; height: 100%; }
 /* Photo du produit : fond clair, comme sur les sites marchands */
-.slot-art.photo, .product-art.photo { background: #f3f4f6; border-color: #2f3644; }
-.slot-art img, .product-art img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.slot-art.photo, .product-art.photo { position: relative; background: #f3f4f6; border-color: #2f3644; }
+/* Calée sur les bords de la case : la photo entière tient dedans, sans être coupée */
+.slot-art img, .product-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  padding: 6px;
+}
 
 /* Prix par revendeur : le lien porte le prix, le moins cher est mis en avant */
 .shop-price { font-weight: 700; margin-left: 4px; }
