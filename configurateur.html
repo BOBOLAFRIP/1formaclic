@@ -555,7 +555,7 @@
       function visual(p, cls) {
         if (NO_PHOTO.indexOf(p.id) >= 0) return '<div class="' + cls + '">' + art(p) + '</div>';
         return '<div class="' + cls + ' photo"><img src="assets/produits/' + p.id + '.jpg" alt="Photo : ' + esc(fullName(p)) +
-          '" loading="lazy" decoding="async" data-art="' + p.id + '"></div>';
+          '" decoding="async" data-art="' + p.id + '"></div>';
       }
       document.addEventListener('error', function (e) {
         var img = e.target;
