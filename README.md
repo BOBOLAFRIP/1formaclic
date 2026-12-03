@@ -14,13 +14,13 @@ Un site de 5 pages (Accueil, Services, Configurateur, À propos, Contact) pensé
 
 **[Essayer le configurateur](https://bobolafrip.github.io/1formaclic/configurateur.html)**
 
-Le visiteur compose son PC pièce par pièce, parmi 99 composants actuels répartis en 8 catégories :
+Le visiteur compose son PC pièce par pièce, parmi 111 composants actuels répartis en 8 catégories :
 
 - **Prix relevés sur Amazon.fr** le 3 décembre 2026 (euros TTC, arrondis à l'euro). Le site étant statique, ils ne se mettent pas à jour seuls : la date du relevé est affichée sous le configurateur.
 - **Compatibilité vérifiée en direct** : socket processeur / carte mère, longueur de la carte graphique, hauteur du ventirad et taille du radiateur par rapport au boîtier, processeur sans partie graphique, processeur vendu sans ventirad.
 - **Consommation estimée** et jauge de charge de l'alimentation, avec une alerte si la marge est trop faible.
 - **Fenêtre de choix** (élément `<dialog>`) avec recherche, filtre par marque, tri par prix, et option pour masquer les pièces incompatibles avec le reste de la configuration.
-- **Photo de chaque produit** (`assets/produits/`, 300 px, environ 12 Ko chacune), avec une illustration SVG dessinée par le script en secours si la photo manque.
+- **Photo de chaque produit** (`assets/produits/`, 300 px, environ 12 Ko chacune, 110 photos), avec une illustration SVG dessinée par le script en secours si la photo manque.
 - **Lien par revendeur avec son prix** : le prix relevé s'affiche dans le lien Amazon ou PcComponentes, et le moins cher est mis en avant quand les deux sont connus.
 - **Lien partageable** : la configuration est enregistrée dans l'adresse de la page (`#cpu=…&gpu=…`), via `history.replaceState`.
 - **Configurations prêtes** (bureautique, jeu, création), **demande de devis** par e-mail, et liens de recherche Amazon et PcComponentes pour chaque produit.

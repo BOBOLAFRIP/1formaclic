@@ -209,6 +209,8 @@
         aio('lf3-360', 'Arctic',      'Liquid Freezer III Pro 360',  81, 360, 'Ventilateur de pompe intégré'),
         aio('kraken360','NZXT',       'Kraken 360',                  152, 360, 'Écran LCD sur la pompe'),
         air('nhu12a',  'Noctua',      'NH-U12A',                     120, 158, '2 × 120 mm'),
+        air('ag400v2', 'DeepCool',    'AG400 ARGB V2',               54,  154, '1 × 120 mm, éclairage ARGB'),
+        air('purerock3','be quiet!',  'Pure Rock 3',                 23,  154, '1 × 120 mm, très silencieux'),
         aio('lf3-280', 'Arctic',      'Liquid Freezer III Pro 280',  77, 280, 'Ventilateur de pompe intégré'),
         aio('nautilus360','Corsair',  'NAUTILUS 360 RS',             115, 360, 'Ventilateurs RGB')
       );
@@ -228,7 +230,8 @@
         mb('z790-tomahawk','MSI',     'MAG Z790 TOMAHAWK WIFI',       212, 'LGA1700', 'Z790',  'ATX',       'Wi-Fi 6E'),
         mb('b860-p',       'MSI',     'PRO B860-P WIFI',              168, 'LGA1851', 'B860',  'ATX',       'Wi-Fi 6E'),
         mb('z890-tuf',     'ASUS',    'TUF GAMING Z890-PLUS WIFI',    255, 'LGA1851', 'Z890',  'ATX',       'Wi-Fi 7'),
-        mb('b650-eagle',   'Gigabyte','B650 EAGLE AX',                145, 'AM5',     'B650',  'ATX',       'Wi-Fi 6E'),
+        mb('b850m-p',      'MSI',     'PRO B850M-P WIFI',             168, 'AM5',     'B850',  'Micro-ATX', 'Wi-Fi 7'),
+        mb('b650-eagle',  'Gigabyte','B650 EAGLE AX',                145, 'AM5',     'B650',  'ATX',       'Wi-Fi 6E'),
         mb('b850-i',       'ASUS',    'ROG STRIX B850-I GAMING WIFI', 246, 'AM5',     'B850',  'Mini-ITX',  'Wi-Fi 7'),
         mb('x870-elite',   'Gigabyte','X870 AORUS ELITE WIFI7',       253, 'AM5',     'X870',  'ATX',       'Wi-Fi 7'),
         mb('b760m-a',      'ASUS',    'PRIME B760M-A WIFI',           98, 'LGA1700', 'B760',  'Micro-ATX', 'Wi-Fi 6'),
@@ -293,7 +296,11 @@
         ssd('990evop-1',  'Samsung',  '990 EVO Plus 1 To', 249,  '1 To', 'PCIe 4.0', "jusqu'à 7 150 Mo/s"),
         ssd('sn7100-2',   'WD',       'WD_BLACK SN7100 2 To',551,'2 To','PCIe 4.0', "jusqu'à 7 250 Mo/s"),
         ssd('renegade-2', 'Kingston', 'FURY Renegade 2 To',667, '2 To', 'PCIe 4.0', "jusqu'à 7 300 Mo/s"),
-        ssd('9100pro-2',  'Samsung',  '9100 PRO 2 To',     488, '2 To', 'PCIe 5.0', "jusqu'à 14 700 Mo/s")
+        ssd('9100pro-2',  'Samsung',  '9100 PRO 2 To',     488, '2 To', 'PCIe 5.0', "jusqu'à 14 700 Mo/s"),
+        ssd('p310-2',     'Crucial',  'P310 2 To',         332, '2 To', 'PCIe 4.0', "jusqu'à 7 100 Mo/s"),
+        ssd('p310-4',     'Crucial',  'P310 4 To',         1000,'4 To', 'PCIe 4.0', "jusqu'à 7 100 Mo/s"),
+        ssd('990-2',      'Samsung',  '990 2 To',          381, '2 To', 'PCIe 4.0', "jusqu'à 7 250 Mo/s"),
+        ssd('t710-2',     'Crucial',  'T710 2 To',         447, '2 To', 'PCIe 5.0', "jusqu'à 14 500 Mo/s")
       );
 
       // Alimentations
@@ -311,7 +318,9 @@
         psu('rm850e',    'Corsair',  'RM850e',                 118, 850,  '80 Plus Gold',     'ATX 3.0'),
         psu('pp12m-850', 'be quiet!','Pure Power 12 M 850W',   168, 850,  '80 Plus Gold',     'ATX 3.0'),
         psu('focusgx1000','Seasonic','FOCUS GX-1000',          186, 1000, '80 Plus Gold',     'ATX 3.0'),
-        psu('hx1500i',   'Corsair',  'HX1500i',                303, 1500, '80 Plus Platinum', 'ATX 3.0')
+        psu('hx1500i',   'Corsair',  'HX1500i',                303, 1500, '80 Plus Platinum', 'ATX 3.0'),
+        psu('pp13m-650', 'be quiet!','Pure Power 13 M 650W',   104, 650,  '80 Plus Gold',     'ATX 3.1'),
+        psu('dp14-1000', 'be quiet!','Dark Power 14 1000W',    236, 1000, '80 Plus Titanium', 'ATX 3.1')
       );
 
       // Boîtiers : formats acceptés, place pour la carte graphique, le ventirad et le radiateur
@@ -338,7 +347,10 @@
         box('xtproultra',  'Phanteks',    'XT PRO Ultra',          98, 415, 184, 360, 'Façade aérée, quatre ventilateurs'),
         box('o11evo',      'Lian Li',     'O11 Dynamic EVO',       148, 426, 167, 360, 'Aquarium, configuration inversable'),
         box('air903max',   'Montech',     'AIR 903 MAX',           133, 400, 180, 360, 'Façade aérée, ventilateurs de 140 mm'),
-        box('a3matx',      'Lian Li',     'A3-mATX',               73,  415, 165, 360, 'Compact, vitre latérale', 'matx')
+        box('a3matx',      'Lian Li',     'A3-mATX',               73,  415, 165, 360, 'Compact, vitre latérale', 'matx'),
+        box('frame4000d',  'Corsair',     'FRAME 4000D',           87,  430, 170, 360, 'Façade aérée, rails de ventilation réglables'),
+        box('o11visionm',  'Lian Li',     'O11 Vision-M',          70,  410, 162, 360, 'Aquarium, double chambre', 'matx'),
+        box('terra',       'Fractal Design','Terra',               234, 322, 77,  120, 'Petit format en aluminium et bois', 'itx')
       );
 
       // Prix relevés sur PcComponentes.fr (produit neuf), par identifiant : { 'r5-9600x': 149, ... }.
