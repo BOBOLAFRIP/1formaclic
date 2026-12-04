@@ -1555,3 +1555,9 @@ summary:focus-visible {
 .send-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .send-body [hidden] { display: none; }
 @media (max-width: 720px) { .send-body { padding: 16px; } }
+
+/* Formulaire de contact : choix du moyen d'envoi */
+.form-note p { margin: 0 0 12px; }
+.form-note .send-actions { margin-bottom: 4px; }
+.form-note-small:empty { display: none; }
+.form-note .form-note-small { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
