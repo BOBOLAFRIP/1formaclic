@@ -8,7 +8,7 @@ Site vitrine d'une activité de **montage, réparation et conseil informatique**
 
 ## Le projet
 
-Un site de 5 pages (Accueil, Services, Configurateur, À propos, Contact) pensé pour présenter clairement l'offre et donner envie de prendre contact, sur ordinateur comme sur téléphone.
+Un site de 6 pages (Accueil, Services, Configurateur, Lives, À propos, Contact) pensé pour présenter clairement l'offre et donner envie de prendre contact, sur ordinateur comme sur téléphone.
 
 ## Configurateur PC
 
@@ -27,9 +27,20 @@ Le visiteur compose son PC pièce par pièce, parmi 111 composants actuels répa
 
 Les règles de compatibilité sont regroupées dans une seule fonction : chaque problème indique les catégories concernées. La même fonction sert au récapitulatif et à repérer, dans la fenêtre de choix, les produits incompatibles avec la configuration en cours.
 
+## Lives TikTok
+
+**[Voir la page Lives](https://bobolafrip.github.io/1formaclic/lives.html)**
+
+- **Statut en direct** : la page calcule à l'heure de Paris (`Intl.DateTimeFormat`, quel que soit le fuseau du visiteur) si un live est en cours ou dans combien de temps commence le prochain, et se met à jour chaque minute.
+- **Configs des lives** : chaque PC présenté en live est décrit par les identifiants du catalogue. La page calcule le total et crée le lien qui l'ouvre dans le configurateur.
+- **« Faire noter ma config en live »** : depuis le configurateur, le visiteur envoie sa config par e-mail pour qu'elle soit commentée en direct.
+- **QR code** vers le site, généré par la bibliothèque `qrcode-generator`, pour l'afficher pendant les lives.
+- Tous les réglages (pseudo, créneaux, configs) tiennent dans un seul objet `LIVE` en haut du script.
+- Le catalogue des composants est dans un fichier commun, `js/catalogue.js`, partagé par le configurateur et la page Lives.
+
 ## Technique
 
-- **HTML, CSS et JavaScript natifs**, sans framework ni bibliothèque : aucune dépendance, chargement rapide.
+- **HTML, CSS et JavaScript natifs**, sans framework : une seule petite bibliothèque, pour le QR code de la page Lives. Chargement rapide.
 - **Responsive** : mise en page adaptée en dessous de 900 px et de 720 px, testée à 375 px (taille d'un téléphone), sans défilement horizontal.
 - **Animations au défilement** :
   - apparition des blocs avec `IntersectionObserver` ;
@@ -46,13 +57,15 @@ Les règles de compatibilité sont regroupées dans une seule fonction : chaque 
 ## Structure
 
 ```
-index.html        Accueil
-services.html     Détail des services
-configurateur.html  Configurateur PC (catalogue, règles de compatibilité, interface)
-a-propos.html     Présentation
-contact.html      Coordonnées et formulaire
-css/style.css     Styles (variables CSS, mises en page responsives, animations)
-assets/           Logos et photos des produits (assets/produits/)
+index.html          Accueil
+services.html       Détail des services
+configurateur.html  Configurateur PC (règles de compatibilité, interface)
+lives.html          Lives TikTok (planning, statut en direct, configs des lives)
+a-propos.html       Présentation
+contact.html        Coordonnées et formulaire
+js/catalogue.js     Catalogue des composants, partagé par le configurateur et les lives
+css/style.css       Styles (variables CSS, mises en page responsives, animations)
+assets/             Logos et photos des produits (assets/produits/)
 ```
 
 ## Lancer le site en local
