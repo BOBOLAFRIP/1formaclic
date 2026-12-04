@@ -1561,3 +1561,9 @@ summary:focus-visible {
 .form-note .send-actions { margin-bottom: 4px; }
 .form-note-small:empty { display: none; }
 .form-note .form-note-small { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Formulaire de contact : envoi direct */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-ok { outline: none; }
+.form-ko { border-color: var(--warn); background: rgba(255, 179, 71, 0.08); }
+#send-btn:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
