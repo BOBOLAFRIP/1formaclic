@@ -80,9 +80,12 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" required></textarea>
             </div>
-            <button class="btn" type="submit">Envoyer</button>
-            <div class="form-note" id="form-note" role="status">
-              <p>Votre message est prêt. Envoyez-le à <strong>borisbernardi@icloud.com</strong> avec :</p>
+            <!-- Champ piège anti-spam : invisible pour les visiteurs, rempli seulement par les robots -->
+            <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" id="send-btn">Envoyer</button>
+            <p class="form-note form-ok" id="form-ok" role="status" tabindex="-1">Merci, votre message a bien été envoyé. Vous recevrez une réponse à l'adresse indiquée.</p>
+            <div class="form-note form-ko" id="form-note" role="alert">
+              <p>L'envoi n'a pas abouti. Envoyez votre message à <strong>borisbernardi@icloud.com</strong> avec :</p>
               <div class="send-actions">
                 <a class="btn btn-small" id="send-mailto" href="#">Ma messagerie</a>
                 <a class="btn btn-small btn-ghost" id="send-gmail" href="#" target="_blank" rel="noopener noreferrer">Gmail</a>
@@ -227,19 +230,18 @@
   </script>
 
   <script>
-    // Formulaire de contact : site statique (GitHub Pages), donc pas de serveur.
-    // On prépare l'e-mail, puis le visiteur choisit comment l'envoyer : un lien mailto:
-    // seul ne fait rien quand aucune messagerie n'est installée.
+    // Formulaire de contact : le site est statique (GitHub Pages), donc sans serveur.
+    // Le message est envoyé directement par le service FormSubmit (formsubmit.co), qui le
+    // transmet par e-mail. Si l'envoi échoue, le visiteur peut l'envoyer lui-même
+    // (messagerie, Gmail, Outlook ou copie).
     (function () {
       var MAIL_TO = 'borisbernardi@icloud.com';
+      var ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL_TO;
       var $ = function (id) { return document.getElementById(id); };
       var mail = { sujet: '', corps: '' };
+      var btn = $('send-btn');
 
-      $('contact-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var f = this;
-        mail.sujet = '[1Formaclic] ' + f.sujet.value + ' – ' + f.nom.value.trim();
-        mail.corps = f.message.value.trim() + '\n\n—\n' + f.nom.value.trim() + '\n' + f.email.value.trim();
+      function showFallback() {
         var s = encodeURIComponent(mail.sujet), b = encodeURIComponent(mail.corps), to = encodeURIComponent(MAIL_TO);
         $('send-mailto').href = 'mailto:' + MAIL_TO + '?subject=' + s + '&body=' + b;
         $('send-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + s + '&body=' + b;
@@ -247,6 +249,46 @@
         $('send-status').textContent = '';
         $('form-note').classList.add('visible');
         $('send-mailto').focus();
+      }
+
+      $('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = this;
+        if (f._honey.value) return; // robot
+        mail.sujet = '[1Formaclic] ' + f.sujet.value + ' – ' + f.nom.value.trim();
+        mail.corps = f.message.value.trim() + '\n\n—\n' + f.nom.value.trim() + '\n' + f.email.value.trim();
+
+        $('form-ok').classList.remove('visible');
+        $('form-note').classList.remove('visible');
+        btn.disabled = true;
+        btn.textContent = 'Envoi en cours…';
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: mail.sujet,
+            _replyto: f.email.value.trim(),
+            _template: 'table',
+            Nom: f.nom.value.trim(),
+            email: f.email.value.trim(),
+            'Type de demande': f.sujet.value,
+            Message: f.message.value.trim()
+          })
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Envoi refusé');
+          });
+        }).then(function () {
+          f.reset();
+          $('form-ok').classList.add('visible');
+          $('form-ok').focus();
+        }).catch(function () {
+          showFallback();
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = 'Envoyer';
+        });
       });
 
       $('send-copy').addEventListener('click', function () {
