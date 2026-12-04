@@ -81,7 +81,16 @@
               <textarea id="message" name="message" required></textarea>
             </div>
             <button class="btn" type="submit">Envoyer</button>
-            <p class="form-note" id="form-note" role="status">Votre messagerie s'ouvre avec le message prêt : il ne reste qu'à cliquer sur Envoyer.</p>
+            <div class="form-note" id="form-note" role="status">
+              <p>Votre message est prêt. Envoyez-le à <strong>borisbernardi@icloud.com</strong> avec :</p>
+              <div class="send-actions">
+                <a class="btn btn-small" id="send-mailto" href="#">Ma messagerie</a>
+                <a class="btn btn-small btn-ghost" id="send-gmail" href="#" target="_blank" rel="noopener noreferrer">Gmail</a>
+                <a class="btn btn-small btn-ghost" id="send-outlook" href="#" target="_blank" rel="noopener noreferrer">Outlook</a>
+                <button class="btn btn-small btn-ghost" type="button" id="send-copy">Copier le message</button>
+              </div>
+              <p class="form-note-small" id="send-status"></p>
+            </div>
           </form>
         </div>
       </div>
@@ -219,17 +228,34 @@
 
   <script>
     // Formulaire de contact : site statique (GitHub Pages), donc pas de serveur.
-    // On prépare un e-mail complet dans la messagerie du visiteur (lien mailto:).
-    document.getElementById('contact-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = this;
-      var sujet = '[1Formaclic] ' + f.sujet.value + ' – ' + f.nom.value.trim();
-      var corps = f.message.value.trim() + '\n\n—\n' + f.nom.value.trim() + '\n' + f.email.value.trim();
-      window.location.href = 'mailto:borisbernardi@icloud.com'
-        + '?subject=' + encodeURIComponent(sujet)
-        + '&body=' + encodeURIComponent(corps);
-      document.getElementById('form-note').classList.add('visible');
-    });
+    // On prépare l'e-mail, puis le visiteur choisit comment l'envoyer : un lien mailto:
+    // seul ne fait rien quand aucune messagerie n'est installée.
+    (function () {
+      var MAIL_TO = 'borisbernardi@icloud.com';
+      var $ = function (id) { return document.getElementById(id); };
+      var mail = { sujet: '', corps: '' };
+
+      $('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = this;
+        mail.sujet = '[1Formaclic] ' + f.sujet.value + ' – ' + f.nom.value.trim();
+        mail.corps = f.message.value.trim() + '\n\n—\n' + f.nom.value.trim() + '\n' + f.email.value.trim();
+        var s = encodeURIComponent(mail.sujet), b = encodeURIComponent(mail.corps), to = encodeURIComponent(MAIL_TO);
+        $('send-mailto').href = 'mailto:' + MAIL_TO + '?subject=' + s + '&body=' + b;
+        $('send-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + s + '&body=' + b;
+        $('send-outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + s + '&body=' + b;
+        $('send-status').textContent = '';
+        $('form-note').classList.add('visible');
+        $('send-mailto').focus();
+      });
+
+      $('send-copy').addEventListener('click', function () {
+        var text = 'À : ' + MAIL_TO + '\nObjet : ' + mail.sujet + '\n\n' + mail.corps;
+        var ok = function () { $('send-status').textContent = 'Message copié : collez-le dans un e-mail à ' + MAIL_TO + '.'; };
+        var ko = function () { $('send-status').textContent = 'Copie impossible ici : écrivez directement à ' + MAIL_TO + '.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, ko); else ko();
+      });
+    })();
   </script>
 </body>
 </html>
