@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lives TikTok · 1Formaclic</title>
+  <meta name="description" content="Montage, diagnostic et configs des abonnés commentées en direct sur TikTok avec 1Formaclic.">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Active les animations, sauf si le visiteur a demandé à les réduire.
+    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="40" height="40">
+        <span>1Formaclic</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="configurateur.html">Configurateur</a>
+        <a href="lives.html" aria-current="page">Lives</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-small" href="contact.html">Nous contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero live-hero">
+      <div class="container">
+        <span class="eyebrow rise">Lives TikTok</span>
+        <h1 class="rise rise-2">Le PC, en direct.</h1>
+        <p class="lead rise rise-3">Montages, diagnostics de pannes et configs des abonnés commentées en direct. Posez vos questions, on regarde ensemble.</p>
+        <p class="live-pill rise rise-3" id="live-status" role="status">Planning bientôt annoncé</p>
+        <div class="actions rise rise-4">
+          <a class="btn" id="tiktok-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>Suivre sur TikTok</a>
+          <a class="btn btn-ghost" href="configurateur.html">Faire noter ma config</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="planning-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Planning</span>
+          <h2 id="planning-title">Quand me retrouver.</h2>
+          <p class="lead">Heures de Paris. Un empêchement ? Le live est décalé et annoncé sur TikTok.</p>
+        </div>
+        <ol class="schedule" id="schedule"></ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="programme-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Au programme</span>
+          <h2 id="programme-title">Ce qu'on fait en live.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Montage en direct</h3>
+            <p>Un PC monté de A à Z : choix des pièces, câblage, premier démarrage et réglages.</p>
+          </div>
+          <div class="card">
+            <h3>Vos pannes</h3>
+            <p>Décrivez les symptômes dans le chat : on cherche la cause ensemble et les pistes pour réparer.</p>
+          </div>
+          <div class="card">
+            <h3>Vos configs notées</h3>
+            <p>Envoyez votre config depuis le configurateur : elle est commentée en direct, avec des idées pour l'améliorer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="configs-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Configs des lives</span>
+          <h2 id="configs-title">Les PC vus en direct.</h2>
+          <p class="lead">Chaque config présentée en live, à ouvrir dans le configurateur pour voir le détail ou la modifier.</p>
+        </div>
+        <ul class="live-configs" id="live-configs"></ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="review-title">
+      <div class="container review">
+        <div>
+          <span class="eyebrow">Fais noter ta config</span>
+          <h2 id="review-title">Votre PC commenté en live.</h2>
+          <ol class="review-steps">
+            <li><strong>Composez votre PC</strong> dans le configurateur, même un projet ou votre PC actuel.</li>
+            <li><strong>Cliquez sur « Faire noter ma config en live »</strong> et ajoutez votre pseudo TikTok dans l'e-mail.</li>
+            <li><strong>Rejoignez le live</strong> : votre config passe à l'écran avec un avis et des conseils.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn" href="configurateur.html">Ouvrir le configurateur</a>
+          </div>
+        </div>
+        <figure class="qr-box" id="qr-box" hidden>
+          <div class="qr" id="qr"></div>
+          <figcaption>Scannez pour ouvrir le site sur votre téléphone.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>1Formaclic</strong><br>
+        Montage · Réparation · Conseil informatique
+      </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="configurateur.html">Configurateur</a>
+        <a href="lives.html">Lives</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div>© 2026 1Formaclic</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       Réglages des lives : c'est la seule partie à modifier.
+       ========================================================== */
+    var LIVE = {
+      // Pseudo TikTok, sans le @
+      tiktok: '1nformaclic',
+
+      // Créneaux de la semaine. day : 1 = lundi … 7 = dimanche. Heures de Paris.
+      schedule: [
+        { day: 2, start: '20:00', end: '22:00', theme: 'Montage en direct' },
+        { day: 4, start: '20:00', end: '22:00', theme: 'Vos configs notées' },
+        { day: 6, start: '15:00', end: '17:00', theme: 'Dépannage : vos pannes en direct' }
+      ],
+
+      // Configs présentées en live. parts : identifiants du catalogue (js/catalogue.js).
+      // Exemple : { title: 'PC gaming à 1 500 €', date: '2026-12-09', desc: 'Monté en direct.',
+      //             parts: { cpu: 'r7-9800x3d', mb: 'b850-tuf', ram: 'flare-32-6000', gpu: 'rtx5070', ssd: 'sn850x-2', psu: 'rm750e', 'case': 'lancool216' } }
+      configs: [
+      ]
+    };
+  </script>
+
+  <script src="js/catalogue.js"></script>
+
+  <script>
+    // En-tête au défilement (commun au site)
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('js')) return;
+      var header = document.querySelector('.site-header');
+      var onScroll = function () { header.classList.toggle('scrolled', (window.scrollY || window.pageYOffset) > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+  <script>
+    /* Page Lives : statut en direct, planning, configs des lives */
+    (function () {
+      'use strict';
+
+      var DAYS = ['', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+      var $ = function (id) { return document.getElementById(id); };
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+      function minutes(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
+      function hourLabel(hhmm) { var p = hhmm.split(':'); return +p[0] + ' h' + (p[1] !== '00' ? ' ' + p[1] : ''); }
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+      /* Heure actuelle à Paris, quel que soit le fuseau du visiteur */
+      function parisNow() {
+        try {
+          var parts = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+            .formatToParts(new Date());
+          var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; };
+          var wd = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'].indexOf(get('weekday')) + 1;
+          if (wd > 0) return { day: wd, min: +get('hour') * 60 + +get('minute') };
+        } catch (e) { /* navigateur ancien : heure locale */ }
+        var d = new Date();
+        return { day: d.getDay() || 7, min: d.getHours() * 60 + d.getMinutes() };
+      }
+
+      /* Pour chaque créneau : en cours, ou dans combien de minutes il commence */
+      function slotsWithTiming() {
+        var now = parisNow();
+        return LIVE.schedule.map(function (s, i) {
+          var start = minutes(s.start), end = minutes(s.end);
+          var live = s.day === now.day && now.min >= start && now.min < end;
+          var wait = ((s.day - now.day + 7) % 7) * 1440 + start - now.min;
+          if (wait <= 0 && !live) wait += 7 * 1440;
+          return { s: s, i: i, live: live, wait: live ? 0 : wait };
+        });
+      }
+
+      function waitLabel(min) {
+        var d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+        if (d) return 'dans ' + d + ' j' + (h ? ' ' + h + ' h' : '');
+        if (h) return 'dans ' + h + ' h' + (m ? ' ' + m + ' min' : '');
+        return 'dans ' + m + ' min';
+      }
+
+      function renderStatus(timed) {
+        var pill = $('live-status');
+        var live = timed.filter(function (t) { return t.live; })[0];
+        var next = timed.slice().sort(function (a, b) { return a.wait - b.wait; })[0];
+        pill.className = 'live-pill' + (live ? ' on' : '');
+        if (live) pill.textContent = 'En direct maintenant' + (live.s.theme ? ' : ' + live.s.theme : '');
+        else if (next) pill.textContent = 'Prochain live : ' + DAYS[next.s.day] + ' à ' + hourLabel(next.s.start) + ' (' + waitLabel(next.wait) + ')';
+        else pill.textContent = 'Planning bientôt annoncé';
+        return { live: live, next: live ? null : next };
+      }
+
+      function renderSchedule(timed, status) {
+        var el = $('schedule');
+        if (!timed.length) {
+          el.innerHTML = '<li class="schedule-empty">Les créneaux arrivent bientôt.' + (LIVE.tiktok ? ' Abonnez-vous sur TikTok pour être prévenu du prochain live.' : '') + '</li>';
+          return;
+        }
+        el.innerHTML = timed.slice().sort(function (a, b) { return a.s.day - b.s.day || minutes(a.s.start) - minutes(b.s.start); }).map(function (t) {
+          var tag = t.live ? '<span class="tag on">En direct</span>'
+                  : status.next && status.next.i === t.i ? '<span class="tag">Prochain · ' + esc(waitLabel(t.wait)) + '</span>' : '';
+          return '<li class="schedule-item' + (t.live ? ' on' : status.next && status.next.i === t.i ? ' next' : '') + '">' +
+            '<span class="schedule-day">' + esc(cap(DAYS[t.s.day])) + '</span>' +
+            '<span class="schedule-hours">' + esc(hourLabel(t.s.start)) + ' – ' + esc(hourLabel(t.s.end)) + '</span>' +
+            (t.s.theme ? '<span class="schedule-theme">' + esc(t.s.theme) + '</span>' : '') + tag +
+          '</li>';
+        }).join('');
+      }
+
+      function renderTikTok(status) {
+        var btn = $('tiktok-btn');
+        if (!LIVE.tiktok) return;
+        var handle = LIVE.tiktok.replace(/^@/, '');
+        btn.hidden = false;
+        btn.href = 'https://www.tiktok.com/@' + encodeURIComponent(handle) + (status.live ? '/live' : '');
+        btn.textContent = status.live ? 'Rejoindre le live' : 'Suivre @' + handle + ' sur TikTok';
+      }
+
+      function renderConfigs() {
+        var el = $('live-configs');
+        var data = window.PC_DATA;
+        if (!LIVE.configs.length || !data) {
+          el.innerHTML = '<li class="live-configs-empty">Les configs montées et commentées en live apparaîtront ici. ' +
+            '<a href="configurateur.html">Proposez la vôtre</a> pour le prochain live.</li>';
+          return;
+        }
+        el.innerHTML = LIVE.configs.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).map(function (c) {
+          var total = 0, hash = [], items = [];
+          data.CATS.forEach(function (cat) {
+            var p = data.BY_ID[c.parts[cat.id]];
+            if (!p) return;
+            total += p.price;
+            hash.push(cat.id + '=' + p.id);
+            items.push('<li><span>' + esc(cat.label) + '</span>' + esc(p.brand + ' ' + p.name) + '</li>');
+          });
+          var date = c.date ? new Date(c.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+          return '<li class="live-config">' +
+            (date ? '<span class="live-config-date">Live du ' + esc(date) + '</span>' : '') +
+            '<h3>' + esc(c.title) + '</h3>' +
+            (c.desc ? '<p>' + esc(c.desc) + '</p>' : '') +
+            '<ul class="live-config-parts">' + items.join('') + '</ul>' +
+            '<div class="live-config-foot"><strong>' + total.toLocaleString('fr-FR') + ' €</strong>' +
+            '<a class="btn btn-small btn-ghost" href="configurateur.html#' + hash.join('&') + '">Ouvrir dans le configurateur</a></div>' +
+          '</li>';
+        }).join('');
+      }
+
+      /* QR code vers le site, dessiné par la bibliothèque qrcode-generator (chargée plus bas) */
+      window.drawSiteQr = function () {
+        try {
+          var qr = qrcode(0, 'M');
+          qr.addData('https://bobolafrip.github.io/1formaclic/');
+          qr.make();
+          var n = qr.getModuleCount(), m = 3, size = n + m * 2, d = '';
+          for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+          $('qr').innerHTML = '<svg viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code vers bobolafrip.github.io/1formaclic">' +
+            '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#060607"/></svg>';
+          $('qr-box').hidden = false;
+        } catch (e) { /* sans QR code, le bloc reste masqué */ }
+      };
+
+      function update() {
+        var timed = slotsWithTiming();
+        var status = renderStatus(timed);
+        renderSchedule(timed, status);
+        renderTikTok(status);
+      }
+
+      update();
+      renderConfigs();
+      setInterval(update, 60000); // le statut « en direct » se met à jour chaque minute
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="drawSiteQr()" defer></script>
+</body>
+</html>
