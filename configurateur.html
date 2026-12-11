@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Configurateur PC · 1Formaclic</title>
   <meta name="description" content="Composez votre PC pièce par pièce : la compatibilité et la puissance de l'alimentation sont vérifiées automatiquement.">
+  <meta name="theme-color" content="#060607">
+  <link rel="canonical" href="https://bobolafrip.github.io/1formaclic/configurateur.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="1Formaclic">
+  <meta property="og:title" content="Configurateur PC · 1Formaclic">
+  <meta property="og:description" content="Composez votre PC pièce par pièce : la compatibilité et la puissance de l'alimentation sont vérifiées automatiquement.">
+  <meta property="og:url" content="https://bobolafrip.github.io/1formaclic/configurateur.html">
+  <meta property="og:image" content="https://bobolafrip.github.io/1formaclic/assets/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo 1Formaclic : montage, réparation et conseil informatique">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo-mark.png">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -369,7 +382,7 @@
       function visual(p, cls) {
         if (NO_PHOTO.indexOf(p.id) >= 0) return '<div class="' + cls + '">' + art(p) + '</div>';
         return '<div class="' + cls + ' photo"><img src="assets/produits/' + p.id + '.jpg" alt="Photo : ' + esc(fullName(p)) +
-          '" decoding="async" data-art="' + p.id + '"></div>';
+          '" loading="lazy" decoding="async" data-art="' + p.id + '"></div>';
       }
       document.addEventListener('error', function (e) {
         var img = e.target;
