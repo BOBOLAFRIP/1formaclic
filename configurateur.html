@@ -20,6 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo-mark.png">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/vitrine.js" defer></script>
   <script>
     // Active les animations, sauf si le visiteur a demandé à les réduire.
     if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -66,7 +67,7 @@
       <div class="container cfg">
         <div>
           <ol class="slots" id="slots"></ol>
-          <p class="cfg-note">Prix relevés sur Amazon.fr le 3 décembre 2026, en euros TTC, arrondis à l'euro. Ils changent souvent : les liens Amazon et PcComponentes ouvrent la recherche du produit pour voir le prix du moment. Pour une carte graphique, le prix est celui du modèle le moins cher trouvé ce jour-là. Les caractéristiques peuvent varier selon le modèle exact. Photos des produits : Amazon.fr ; pour une carte graphique, la photo montre un modèle parmi d'autres. Le devis confirme les prix.</p>
+          <p class="cfg-note">Prix relevés sur Amazon.fr le 3 décembre 2026, et chez LDLC ou TopAchat le 11 décembre 2026 pour les produits ajoutés (le lien du revendeur ouvre la page du relevé), en euros TTC, arrondis à l'euro. Ils changent souvent : les liens Amazon et PcComponentes ouvrent la recherche du produit pour voir le prix du moment. Pour une carte graphique, le prix est celui du modèle le moins cher trouvé ce jour-là. Les caractéristiques peuvent varier selon le modèle exact. Photos des produits : Amazon.fr (les produits ajoutés le 11 décembre sont illustrés par un dessin) ; pour une carte graphique, la photo montre un modèle parmi d'autres. Le devis confirme les prix.</p>
         </div>
 
         <aside class="summary" aria-labelledby="summary-title">
@@ -228,6 +229,8 @@
           err(s['case'].radMax
             ? 'Le radiateur de ' + s.cooler.radiator + ' mm ne rentre pas dans le boîtier (' + s['case'].radMax + ' mm maximum).'
             : "Ce boîtier n'accepte pas de watercooling AIO.", ['cooler', 'case']);
+        if (s.psu && s['case'] && s['case'].sfxOnly && !s.psu.sfx)
+          err("Ce boîtier n'accepte qu'une alimentation au format SFX.", ['psu', 'case']);
         if (s.cpu && !s.gpu && !s.cpu.igpu)
           err("Ce processeur n'a pas de partie graphique : ajoutez une carte graphique.", ['gpu'], false);
         if (s.cpu && !s.cooler && !s.cpu.boxCooler)
@@ -366,9 +369,16 @@
         { key: 'amz', name: 'Amazon',        url: 'https://www.amazon.fr/s?k=' },
         { key: 'pcc', name: 'PcComponentes', url: 'https://www.pccomponentes.fr/search/?query=' }
       ];
+      function srcLink(p) {
+        // Produit dont le prix a été relevé chez un autre revendeur : lien direct vers la page du relevé.
+        if (!p.src || p.amz || p.pcc) return '';
+        return '<a class="shop best" href="' + esc(p.src.url) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(p.src.name) + '<span class="shop-price">' + euros(p.price) + '</span>' +
+          '<span class="sr-only"> : voir ' + esc(fullName(p)) + ', prix relevé (nouvel onglet)</span> ↗</a>';
+      }
       function shopLinks(p) {
         var both = p.amz && p.pcc;
-        return '<span class="shops">' + SHOPS.map(function (s) {
+        return '<span class="shops">' + srcLink(p) + SHOPS.map(function (s) {
           var price = p[s.key];
           var best = both && price === p.price;
           return '<a class="shop' + (best ? ' best' : '') + '" href="' + s.url + encodeURIComponent(fullName(p)) + '" target="_blank" rel="noopener noreferrer">' +
@@ -379,10 +389,12 @@
 
       // Photo du produit (assets/produits/<id>.jpg) ; l'illustration SVG reste en secours.
       var NO_PHOTO = ['b760m-gx'];   // pas de photo fiable trouvée pour ce modèle
+      // Produits ajoutés le 11 décembre 2026 (p.src) : pas encore de photo, sauf ceux listés ici.
+      var NEW_WITH_PHOTO = [];
       function visual(p, cls) {
-        if (NO_PHOTO.indexOf(p.id) >= 0) return '<div class="' + cls + '">' + art(p) + '</div>';
+        if (NO_PHOTO.indexOf(p.id) >= 0 || (p.src && NEW_WITH_PHOTO.indexOf(p.id) < 0)) return '<div class="' + cls + '">' + art(p) + '</div>';
         return '<div class="' + cls + ' photo"><img src="assets/produits/' + p.id + '.jpg" alt="Photo : ' + esc(fullName(p)) +
-          '" loading="lazy" decoding="async" data-art="' + p.id + '"></div>';
+          '" decoding="async" data-art="' + p.id + '"></div>';
       }
       document.addEventListener('error', function (e) {
         var img = e.target;
