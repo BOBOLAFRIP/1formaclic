@@ -26,9 +26,9 @@ var VITRINE = {
 
   // Tarifs « à partir de », en euros TTC. null = non affiché.
   tarifs: {
-    montage: null,      // ex. 60
-    reparation: null,   // ex. 40
-    conseil: null       // ex. 30
+    montage: 70,
+    reparation: 30,
+    conseil: 30
   },
 
   // Détail des prestations, affiché en tableau sur la page Services.
@@ -38,6 +38,16 @@ var VITRINE = {
   // { prestation: 'Diagnostic', prix: 'Offert', note: 'Si la réparation est faite chez nous' },
   // { prestation: 'Montage d\'un PC fourni en pièces', prix: 60, apartir: true },
   tarifsDetail: [
+    { prestation: 'Diagnostic', prix: 30, note: 'Déduit du prix si vous faites faire la réparation' },
+    { prestation: 'Montage d\'un PC', prix: 70, apartir: true, note: 'Pièces fournies par vous ou choisies ensemble, tests de stabilité compris' },
+    { prestation: 'Montage, installation de Windows et des pilotes', prix: 90, apartir: true, note: 'Licence Windows non comprise' },
+    { prestation: 'Réinstallation de Windows et des pilotes', prix: 60, note: 'Sauvegarde de vos documents comprise' },
+    { prestation: 'Suppression de virus et nettoyage du système', prix: 50 },
+    { prestation: 'Nettoyage complet et pâte thermique', prix: 40, note: 'Contre la surchauffe et le bruit' },
+    { prestation: 'Remplacement d\'une pièce', prix: 30, apartir: true, note: 'Disque, mémoire, alimentation… Pièce en plus' },
+    { prestation: 'Passage à un SSD avec transfert des données', prix: 60, apartir: true, note: 'SSD en plus' },
+    { prestation: 'Conseil avant achat ou prise en main', prix: 30, note: 'Par heure' },
+    { prestation: 'Config notée en live sur TikTok', prix: 'Offert' }
   ],
 
   // Mesure d'audience Cloudflare Web Analytics : gratuite, sans cookie, donc sans bandeau.
