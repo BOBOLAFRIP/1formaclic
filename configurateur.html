@@ -67,7 +67,7 @@
       <div class="container cfg">
         <div>
           <ol class="slots" id="slots"></ol>
-          <p class="cfg-note">Prix relevés sur Amazon.fr le 3 décembre 2026, et chez LDLC ou TopAchat le 11 décembre 2026 pour les produits ajoutés (le lien du revendeur ouvre la page du relevé), en euros TTC, arrondis à l'euro. Ils changent souvent : les liens Amazon et PcComponentes ouvrent la recherche du produit pour voir le prix du moment. Pour une carte graphique, le prix est celui du modèle le moins cher trouvé ce jour-là. Les caractéristiques peuvent varier selon le modèle exact. Photos des produits : Amazon.fr (les produits ajoutés le 11 décembre sont illustrés par un dessin) ; pour une carte graphique, la photo montre un modèle parmi d'autres. Le devis confirme les prix.</p>
+          <p class="cfg-note">Prix relevés chez LDLC le 11 décembre 2026 (le lien LDLC ouvre la fiche du produit) ; les quelques produits introuvables chez LDLC gardent le prix relevé sur Amazon.fr le 3 décembre 2026 ; en euros TTC, arrondis à l'euro. Ils changent souvent : les liens Amazon et PcComponentes ouvrent la recherche du produit pour voir le prix du moment. Pour une carte graphique, le prix est celui du modèle le moins cher trouvé ce jour-là. Les caractéristiques peuvent varier selon le modèle exact. Photos des produits : Amazon.fr et LDLC ; pour une carte graphique, la photo montre un modèle parmi d'autres. Le devis confirme les prix.</p>
         </div>
 
         <aside class="summary" aria-labelledby="summary-title">
@@ -388,11 +388,11 @@
       }
 
       // Photo du produit (assets/produits/<id>.jpg) ; l'illustration SVG reste en secours.
-      var NO_PHOTO = ['b760m-gx'];   // pas de photo fiable trouvée pour ce modèle
-      // Produits ajoutés le 11 décembre 2026 (p.src) : pas encore de photo, sauf ceux listés ici.
-      var NEW_WITH_PHOTO = [];
+      // Produits sans photo (illustration dessinée à la place). Pour en ajouter une : mettre
+      // assets/produits/<id>.jpg (300 px de large) puis retirer l'identifiant de cette liste.
+      var NO_PHOTO = ['b760m-gx'];
       function visual(p, cls) {
-        if (NO_PHOTO.indexOf(p.id) >= 0 || (p.src && NEW_WITH_PHOTO.indexOf(p.id) < 0)) return '<div class="' + cls + '">' + art(p) + '</div>';
+        if (NO_PHOTO.indexOf(p.id) >= 0) return '<div class="' + cls + '">' + art(p) + '</div>';
         return '<div class="' + cls + ' photo"><img src="assets/produits/' + p.id + '.jpg" alt="Photo : ' + esc(fullName(p)) +
           '" decoding="async" data-art="' + p.id + '"></div>';
       }
