@@ -38,6 +38,14 @@ Les règles de compatibilité sont regroupées dans une seule fonction : chaque 
 - Tous les réglages (pseudo, créneaux, configs) tiennent dans un seul objet `LIVE` en haut du script.
 - Le catalogue des composants est dans un fichier commun, `js/catalogue.js`, partagé par le configurateur et la page Lives.
 
+## Instagram
+
+**Lien à mettre dans la bio : https://bobolafrip.github.io/1formaclic/insta.html**
+
+- **Page d'entrée `insta.html`** : un seul fichier, styles intégrés, sans script, pour s'afficher tout de suite dans le navigateur d'Instagram. Gros boutons vers le configurateur, le devis, l'appel, les lives et les services.
+- **Aperçu de partage** : chaque page a ses balises Open Graph et l'image `assets/partage.jpg` (1200 × 630), affichée quand le lien est envoyé en message ou en story.
+- **Chargement** : les photos du configurateur ne se chargent qu'à l'affichage (`loading="lazy"`), et la fenêtre de choix tient compte de la barre du navigateur mobile (`100dvh`).
+
 ## Technique
 
 - **HTML, CSS et JavaScript natifs**, sans framework : une seule petite bibliothèque, pour le QR code de la page Lives. Chargement rapide.
@@ -57,6 +65,7 @@ Les règles de compatibilité sont regroupées dans une seule fonction : chaque 
 ## Structure
 
 ```
+insta.html          Page d'entrée pour le lien en bio Instagram
 index.html          Accueil
 services.html       Détail des services
 configurateur.html  Configurateur PC (règles de compatibilité, interface)
