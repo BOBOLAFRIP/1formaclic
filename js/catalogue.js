@@ -91,7 +91,6 @@ var PC_DATA = (function () {
     from('https://www.ldlc.com/fiche/PB00659304.html', mb('b850-tuf',     'ASUS',    'TUF GAMING B850-PLUS WIFI',    260, 'AM5',     'B850',  'ATX',       'Wi-Fi 7')),
     mb('x870-tomahawk','MSI',     'MAG X870 TOMAHAWK WIFI',       403, 'AM5',     'X870',  'ATX',       'Wi-Fi 7'),
     from('https://www.ldlc.com/fiche/PB00640219.html', mb('x870e-strix',  'ASUS',    'ROG STRIX X870E-E GAMING WIFI',520, 'AM5',     'X870E', 'ATX',       'Wi-Fi 7')),
-    mb('b760m-gx',     'Gigabyte','B760M GAMING X AX',            141, 'LGA1700', 'B760',  'Micro-ATX', 'Wi-Fi 6E'),
     from('https://www.ldlc.com/fiche/PB00519600.html', mb('z790-tomahawk','MSI',     'MAG Z790 TOMAHAWK WIFI',       265, 'LGA1700', 'Z790',  'ATX',       'Wi-Fi 6E')),
     from('https://www.ldlc.com/fiche/PB00660282.html', mb('b860-p',       'MSI',     'PRO B860-P WIFI',              200, 'LGA1851', 'B860',  'ATX',       'Wi-Fi 6E')),
     from('https://www.ldlc.com/fiche/PB00648622.html', mb('z890-tuf',     'ASUS',    'TUF GAMING Z890-PLUS WIFI',    300, 'LGA1851', 'Z890',  'ATX',       'Wi-Fi 7')),

@@ -390,7 +390,7 @@
       // Photo du produit (assets/produits/<id>.jpg) ; l'illustration SVG reste en secours.
       // Produits sans photo (illustration dessinée à la place). Pour en ajouter une : mettre
       // assets/produits/<id>.jpg (300 px de large) puis retirer l'identifiant de cette liste.
-      var NO_PHOTO = ['b760m-gx'];
+      var NO_PHOTO = [];
       function visual(p, cls) {
         if (NO_PHOTO.indexOf(p.id) >= 0) return '<div class="' + cls + '">' + art(p) + '</div>';
         return '<div class="' + cls + ' photo"><img src="assets/produits/' + p.id + '.jpg" alt="Photo : ' + esc(fullName(p)) +
