@@ -14,9 +14,9 @@ Un site de 6 pages (Accueil, Services, Configurateur, Lives, À propos, Contact)
 
 **[Essayer le configurateur](https://bobolafrip.github.io/1formaclic/configurateur.html)**
 
-Le visiteur compose son PC pièce par pièce, parmi 111 composants actuels répartis en 8 catégories :
+Le visiteur compose son PC pièce par pièce, parmi 260 composants actuels répartis en 8 catégories, dont une plateforme AM4 et LGA1700 en DDR4 pour les petits budgets :
 
-- **Prix relevés sur Amazon.fr** le 3 décembre 2026 (euros TTC, arrondis à l'euro). Le site étant statique, ils ne se mettent pas à jour seuls : la date du relevé est affichée sous le configurateur.
+- **Prix relevés sur Amazon.fr** le 3 décembre 2026, et **chez LDLC ou TopAchat** le 11 décembre 2026 pour les 149 produits ajoutés, avec un lien direct vers la page du relevé (euros TTC, arrondis à l'euro). Le site étant statique, ils ne se mettent pas à jour seuls : la date du relevé est affichée sous le configurateur.
 - **Compatibilité vérifiée en direct** : socket processeur / carte mère, longueur de la carte graphique, hauteur du ventirad et taille du radiateur par rapport au boîtier, processeur sans partie graphique, processeur vendu sans ventirad.
 - **Consommation estimée** et jauge de charge de l'alimentation, avec une alerte si la marge est trop faible.
 - **Fenêtre de choix** (élément `<dialog>`) avec recherche, filtre par marque, tri par prix, et option pour masquer les pièces incompatibles avec le reste de la configuration.
@@ -42,9 +42,18 @@ Les règles de compatibilité sont regroupées dans une seule fonction : chaque 
 
 **Lien à mettre dans la bio : https://bobolafrip.github.io/1formaclic/insta.html**
 
-- **Page d'entrée `insta.html`** : un seul fichier, styles intégrés, sans script, pour s'afficher tout de suite dans le navigateur d'Instagram. Gros boutons vers le configurateur, le devis, l'appel, les lives et les services.
+- **Page d'entrée `insta.html`** : un seul fichier, styles intégrés, aucun chargement bloquant, pour s'afficher tout de suite dans le navigateur d'Instagram. Gros boutons vers le configurateur, le devis, l'appel, les lives et les services.
 - **Aperçu de partage** : chaque page a ses balises Open Graph et l'image `assets/partage.jpg` (1200 × 630), affichée quand le lien est envoyé en message ou en story.
-- **Chargement** : les photos du configurateur ne se chargent qu'à l'affichage (`loading="lazy"`), et la fenêtre de choix tient compte de la barre du navigateur mobile (`100dvh`).
+- **Chargement** : la fenêtre de choix tient compte de la barre du navigateur mobile (`100dvh`).
+
+## Réalisations, avis, tarifs, audience
+
+Tout se remplit dans un seul fichier, `js/vitrine.js` (exemples en commentaire). Une liste vide ou un tarif à `null` garde la section cachée : rien d'inventé ne s'affiche.
+
+- **Réalisations** (accueil) : photos dans `assets/realisations/`, avec lien facultatif vers la config et vers le post Instagram.
+- **Avis** (accueil) : nom, texte, service, date et note facultative.
+- **Tarifs** (Services) : « à partir de » sous chaque service, et tableau détaillé.
+- **Mesure d'audience** : Cloudflare Web Analytics, gratuit et sans cookie. Il suffit de coller le jeton.
 
 ## Technique
 
